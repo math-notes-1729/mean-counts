@@ -1,0 +1,24 @@
+m=1..8 X=1..64 bands=512
+distinct=6676 diagonal=256 tie=226 both=2
+band_rows=115504 occupied=498 base=59628 strict=55876
+e_small=33778 f_small=76940 equal=4786
+X=65536 m=4 A=4 D0=8 F=2 k=1 points=17 m|D=3
+(t,a,D,h)=(3, 4, 8, 43) t=e rows=1000 t=f rows=684
+(t,a,D,h)=(3, 5, 8, 67) t=e rows=1292 t=f rows=874
+(t,a,D,h)=(3, 7, 8, 131) t=e rows=996 t=f rows=668
+original f bins [(2, 2226), (32, 1000), (64, 1292), (128, 996)] total 5514
+gcd(c,a*t) at (3,4,8,43), t=e, (c,n) [('false-negative', (1029, 32885)), ('false-positive', (1075, 34357))]
+without gap (t,a,D,h)=(7,2,12,7) m=4 n=17 copies=2
+bounded counterexamples in (n,m,a,D,f,c,e) order with X=n
+diagonal-with-two-copies (5, 1, 1, 8, 3, 1, 3)
+double-tie-off-diagonal (1, 1, 1, 2, 3, 2, 1)
+drop-gcd-c-a (3, 1, 2, 1, 1, 2, 5)
+drop-gcd-c-f (2, 1, 1, 1, 2, 4, 1)
+drop-m-divides-D (2, 3, 1, 5, 3, 1, 2)
+drop-m-on-strict-copy (3, 2, 1, 5, 2, 1, 3)
+drop-or-double-diagonal (1, 1, 1, 3, 2, 1, 2)
+drop-order-positive-b (1, 1, 3, 1, 2, 1, 5)
+read-tag-t-as-e-mod-4 (2, 1, 1, 3, 1, 1, 4)
+use-t-for-f-in-gcd-admits (2, 1, 1, 1, 2, 4, 1)
+use-t-for-f-in-gcd-rejects (7, 1, 1, 5, 3, 2, 2)
+use-t-for-original-f-bin (1, 1, 1, 1, 2, 3, 1)

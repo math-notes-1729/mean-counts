@@ -1,0 +1,9 @@
+/build/
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.log
+*.olean
+*.ilean
+.lake/

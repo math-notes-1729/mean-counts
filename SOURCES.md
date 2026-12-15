@@ -1,0 +1,37 @@
+# Use of the literature in the paper
+
+Originally checked on 13 December 2026. The order comparison, divisor bound, progression families and distribution range were revisited on 16 December. This is a selection of relevant results and dependencies. It does not certify completeness of the literature search.
+
+## Which results use which inputs?
+
+The following dependencies are for the mathematical argument. The [Lean statement map](SEMANTICS.md) describes a separate question, which statements have machine-checked proofs and which still require premises.
+
+| Conclusion | Inputs and their roles |
+|---|---|
+| Theorem 1.1, order of the Type I sum | Proposition 2.1 reduces the maximum to numerator one. The matrix estimate of Theorem 3.1, the upper sieve in Section 4 and the window estimate of Lemma 5.1 are proved in the manuscript. Section 5 uses [Elsholtz–Tao, Proposition 1.4](https://arxiv.org/pdf/1107.1010v6#page=6) for a divisor moment and [Montgomery–Vaughan, Theorem 2](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=3) for primes in a progression. Only the matching lower bound at numerator four comes from [Elsholtz–Tao, Theorem 1.1](https://arxiv.org/pdf/1107.1010v6#page=4). The order argument does not use the decimal estimate. |
+| Theorem 1.2, integer means and ratios | Section 6 uses the two linear ranges, the matrix calculation, local counting and the boundary bounds. The second linear range uses the Pólya–Vinogradov inequality for nonprincipal characters. No hypothesis about primes in long progressions is needed. |
+| Theorem 1.1, strict upper bound for the limsup | Sections 6–8 add local densities, Lemma 7.1 and a piecewise upper bound. Bombieri–Vinogradov gives the asymptotic on the part with $s_j>1/2$. Elsewhere the argument uses the interval Brun–Titchmarsh inequality and a further matrix sieve in part of Type I. The integrals are evaluated only after these inequalities. |
+| Theorem 9.1, marked distributions | Lemmas 9.2 and 9.3 transfer local moments. The prime calculation on the specified subregion uses [Bombieri–Vinogradov in the form (A.13)–(A.14)](https://arxiv.org/pdf/1107.1010v6#page=50). The whole prime domain uses two positive upper comparisons. It gives tightness and bounds on every subsequential limit, leaving uniqueness open. |
+
+**Standard background.** The matrix proof uses Poisson summation, Fourier decay, orthogonality, Möbius inversion and elementary lattice counts. The divisor and local calculations use Mertens' estimates, divisor moments, the Chinese remainder theorem and partial summation. The distribution arguments use fixed moments, Markov's inequality, the continuity theorem for characteristic functions and regularity of finite measures. These general results are assumed where invoked.
+
+**Character sums in Section 6.** The Jacobi character modulo odd nonsquare $j$ need not be primitive. The bound $O(\sqrt j\log(2j))$ still applies. If the inducing character has conductor $d$, remove the extra coprimality conditions by inclusion–exclusion over divisors of $j/d$. Each nonzero term reduces to an interval sum for the primitive character, up to a factor of modulus one. The number of terms is at most $\tau(j/d)\le 2\sqrt{j/d}$. This gives the stated bound from the primitive inequality.
+
+**Additional hypotheses in Section 7.** The notation $\mathrm{LD}(u)$ means arbitrary fixed logarithmic savings in the sum of maximum reduced-class errors up to $X^{u-\epsilon}$ for every fixed $\epsilon>0$. The unconditional argument uses $u=1/2$. Level $4/5$ would suffice for full Type II density. Level one would give both prime asymptotics, their ratio $10/3$ and the full coefficient $39/(56\zeta(3))$ at numerator four. These last prime conclusions are conditional. The integer ratio $10/3$ in Theorem 1.2 is unconditional.
+
+**Comparisons.** Keil, Koukoulopoulos–Tao and El-Baz–Loughran–Sofos give context for the matrix problem, divisor windows and joint limit laws, respectively. The paper supplies its own arguments for the corresponding steps. The list below distinguishes earlier coordinates and progression families from estimates used as inputs.
+
+## References and locations
+
+| Paper | Published or public source | Role and scope |
+|---|---|---|
+| Sections 1 and 2 | Elsholtz and Tao, [journal article](https://doi.org/10.1017/S1446788712000468), [v6 pp. 3–5](https://arxiv.org/pdf/1107.1010v6#page=4) and [pp. 12–15](https://arxiv.org/pdf/1107.1010v6#page=12) | The fixed-position conventions agree. The comment on the extra logarithm is on [v6, p. 5](https://arxiv.org/pdf/1107.1010v6#page=5). Formula (1.4) covers odd primes. The paper checks $p=2$ separately. Their Theorem 1.1 supplies the Type I lower bound and the original comparison. Propositions 2.2 and 2.6 are the reference for the coordinates. The maximization follows from scaling. |
+| Section 3 | Keil, [Theorem 1.1](https://arxiv.org/pdf/1412.3590v1#page=1) | A comparison only. The collision equations give a pencil of rank four, within an exceptional case. No assertion about the applicability of all related methods follows. |
+| Section 5 | Elsholtz and Tao, [Proposition 1.4](https://arxiv.org/pdf/1107.1010v6#page=6) | Use coefficient $i^2k$ and variables $D',a'$. For contributing boxes $ik\le Q^{1/2}$ and $i^2k\le Q^{3/4}$, so the coefficient has polynomial size in the new area. This supplies the divisor moment estimate. |
+| Section 5 | Koukoulopoulos and Tao, [Theorem 1](https://arxiv.org/pdf/2306.08615v4#page=2) | Context for the concentration of divisors over all integers. The proof of Lemma 5.1 in this paper works directly with the polynomial values. |
+| Sections 5 and 7 | Montgomery and Vaughan, [Theorem 2, (1.10)](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=3), [journal record](https://doi.org/10.1112/S0025579300004708) | The interval form needs a reduced class and length greater than the modulus. In Section 5 the class $-f\bmod aD$ is reduced by $ef=1+a^2D$, and short bounded lengths are treated directly. In the density argument the length is $X/2$ and the constant is $2(X/2)$. |
+| Section 7 | Elsholtz and Tao, [Proposition 1.9](https://arxiv.org/pdf/1107.1010v6#page=8) | The underlying progressions for numerator four are already there, with references to earlier work. The order is I.1 through I.4 and then II.3, II.2, II.1. The local weights, multiplicity and domain choices require separate arguments. |
+| Sections 7 and 9 | Elsholtz and Tao, [Appendix A, (A.13)–(A.14)](https://arxiv.org/pdf/1107.1010v6#page=50) | Apply Bombieri–Vinogradov at both endpoints using a slightly larger fixed exponent below $1/2$. This only supplies $\mathrm{LD}(1/2)$. The prime asymptotic with coefficient $39/(56\zeta(3))$ uses an additional hypothesis. |
+| Section 9 | El-Baz, Loughran and Sofos, [Theorems 2.1 and 2.5](https://arxiv.org/pdf/2001.10970v2#page=9) | Background on the weighted multivariate Erdős–Kac framework. The transfer to the real positions and the prime sample is treated in Section 9. The full prime sample has bounds on subsequential limits without a uniqueness assertion. |
+
+The [first joint version, p. 4](https://arxiv.org/pdf/1107.1010v3#page=4) of Elsholtz and Tao already records the conjectured removal of the extra factor. The current paper states its comparison relative to that result. The chronology alone implies no priority for a solution.

@@ -1,0 +1,121 @@
+PASS checks/check_rows.py
+Type I {'f<e': 3497, 'f>e': 1984, 'tie': 218, 'cases': 384, 'rows': 5737, 'e=f': 256}
+first crossing {'large': 48517, 'br': 143445, 'cross': 23356, 'shared': 25546}
+PASS checks/check_energy.py
+ramanujan {'imprimitive': 768, 'primitive': 2432, 'axis': 640, 'zero': 32}
+low {'coprime': 3958, 'shared': 32302}
+grid cases 36
+lift {'labelled': 13036, 'repeated': 43928, 'close': 213680, 'distinct': 99752}
+PASS checks/check_joint.py
+phase b_gamma {'matching': 792792, 'cancellation': 85680}
+geometric 171
+orbit {'fibres': 408, 'points': 592527, 'sieve': 82}
+PASS checks/check_marks.py
+local checks passed, types I and II at 2,3,5,7,11,13,17,19
+line labels genuine prime extra point_tests overlapping_terms
+1 5339 7390 2892 640 2592 3454
+2 5396 7390 2892 0 576 0
+3 7359 7390 2892 0 2592 3454
+4 6568 7390 2892 640 576 0
+5 1576 2858 1129 0 2448 2582
+6 2107 2858 1129 364 576 0
+7 1615 2858 1129 209 576 0
+PASS checks/check_first_bridge.py
+m=1..8 X=1..64 bands=512
+distinct=6676 diagonal=256 tie=226 both=2
+band_rows=115504 occupied=498 base=59628 strict=55876
+e_small=33778 f_small=76940 equal=4786
+X=65536 m=4 A=4 D0=8 F=2 k=1 points=17 m|D=3
+(t,a,D,h)=(3, 4, 8, 43) t=e rows=1000 t=f rows=684
+(t,a,D,h)=(3, 5, 8, 67) t=e rows=1292 t=f rows=874
+(t,a,D,h)=(3, 7, 8, 131) t=e rows=996 t=f rows=668
+original f bins [(2, 2226), (32, 1000), (64, 1292), (128, 996)] total 5514
+gcd(c,a*t) at (3,4,8,43), t=e, (c,n) [('false-negative', (1029, 32885)), ('false-positive', (1075, 34357))]
+without gap (t,a,D,h)=(7,2,12,7) m=4 n=17 copies=2
+bounded counterexamples in (n,m,a,D,f,c,e) order with X=n
+diagonal-with-two-copies (5, 1, 1, 8, 3, 1, 3)
+double-tie-off-diagonal (1, 1, 1, 2, 3, 2, 1)
+drop-gcd-c-a (3, 1, 2, 1, 1, 2, 5)
+drop-gcd-c-f (2, 1, 1, 1, 2, 4, 1)
+drop-m-divides-D (2, 3, 1, 5, 3, 1, 2)
+drop-m-on-strict-copy (3, 2, 1, 5, 2, 1, 3)
+drop-or-double-diagonal (1, 1, 1, 3, 2, 1, 2)
+drop-order-positive-b (1, 1, 3, 1, 2, 1, 5)
+read-tag-t-as-e-mod-4 (2, 1, 1, 3, 1, 1, 4)
+use-t-for-f-in-gcd-admits (2, 1, 1, 1, 2, 4, 1)
+use-t-for-f-in-gcd-rejects (7, 1, 1, 5, 3, 2, 2)
+use-t-for-original-f-bin (1, 1, 1, 1, 2, 3, 1)
+PASS checks/check_local.py
+Local matching, cases and reduced rows: 42 186166
+Progression lifts, cases and zero masses: 3984 760
+PASS separation counterexamples and strict decimal gap
+PASS checks/integrate.py
+zeta3 [1.202056903159, 1.202056903160]
+II vol BT=13/192 BV0=1/48 BV1=1/64 BV2=1/48
+II integral [0.403664914462, 0.403664914463] 6 cells
+basic vol BT=2875/9792 BV0=1/16 BV1=1/48 BV2=1/48 BV3=1/64 matrix=1/306
+basic integral [3.432466769501, 3.432466769502] 20 cells
+basic ordered m=4 all [4.103108010103, 4.103108010104]
+with_c vol BT=2191/7488 BV0=1/16 BV1=1/48 BV2=1/48 BV3=1/64 matrix=1/234
+with_c integral [3.388850772776, 3.388850772777] 20 cells
+with_c ordered m=4 all [4.056456549654, 4.056456549655]
+full vol BT=8202893/28217280 BV0=1/16 BV1=1/48 BV2=1/48 BV3=1/64 extended=193/101745 matrix=1/234
+full integral [3.314080944144, 3.314080944145] 32 cells
+full ordered m=4 all [3.976483100343, 3.976483100344]
+I fixed position m=4 [1.181575016041, 1.181575016042]
+I rational + logs 0:713/192 1/20:-10/9 1/19:133/108 1/17:221/36 1/16:-176/27 1/14:-70/9 1/13:208/27 1/3:13/4 1/2:-35/12
+II fixed position m=4 [0.143919350740, 0.143919350741]
+II rational + logs 0:341/192 1/5:-5/4 1/4:1 1/3:9/2 1/2:-17/4
+PASS checks/layers.py
+piece 2 breaks 0 1/5 1/4 1/3 1/2 mass 13/192
+II prime log coefficients 0:341/192 2:9/4 3:-9/2 5:5/4
+piece 0 breaks 0 1/3 1/2 mass 19/64
+piece -1 breaks 0 1/20 1/19 1/17 1/16 1/14 1/13 1/2 mass 0
+piece 1 breaks 0 1/19 1/17 1/16 1/14 1/13 1/2 mass 0
+I prime log coefficients 0:713/192 2:4211/108 3:-13/4 5:10/9 7:70/9 13:-208/27 17:-221/36 19:-133/108
+II vol BT=13/192 BV0=1/48 BV1=1/64 BV2=1/48
+II integral [0.403664914462, 0.403664914463] 6 cells
+full vol BT=8202893/28217280 BV0=1/16 BV1=1/48 BV2=1/48 BV3=1/64 extended=193/101745 matrix=1/234
+full integral [3.314080944144, 3.314080944145] 32 cells
+two methods match exactly (rationals and all prime logarithms)
+PASS checks/constant_exact.py
+I signed region 1 nonempty prisms 15
+I signed region -1 nonempty prisms 36
+I signed region -1 nonempty prisms 24
+I volume with s>1/2 23/192 remaining 19/64
+left right : coefficients of 1 r r^2 r^3
+0 1/20 : 0 0 14/3 -175/9
+1/20 1/19 : -1/108 5/9 -58/9 1475/27
+1/19 1/17 : 1/648 -13/216 1135/216 -12613/648
+1/17 1/16 : 5/81 -169/54 6203/108 -51055/162
+1/16 1/14 : -1/162 7/54 571/108 -5999/162
+1/14 1/13 : -8/81 217/54 -5309/108 35161/162
+1/13 1/3 : 0 1/6 11/12 1/18
+1/3 1/2 : 13/72 -35/24 139/24 -347/72
+I rational and prime logs 0:713/192 2:4211/108 3:-13/4 5:10/9 7:70/9 13:-208/27 17:-221/36 19:-133/108
+II signed region 1 nonempty prisms 13
+II volume with s>1/2 11/192 remaining 13/192
+left right : coefficients of 1 r r^2 r^3
+0 1/5 : 0 0 0 0
+1/5 1/4 : -1/24 5/8 -25/8 125/24
+1/4 1/3 : 0 1/8 -9/8 61/24
+1/3 1/2 : 1/4 -17/8 45/8 -101/24
+II rational and prime logs 0:341/192 2:9/4 3:-9/2 5:5/4
+A_I in 3.3140809441441852 to 3.3140809441441853
+A_II in 0.4036649144626754 to 0.4036649144626755
+zeta(3) in 1.2020569031595942 to 1.2020569031595943
+9(A_I + A_II)/(7 zeta(3)) in 3.9764831003439941 to 3.9764831003439942
+margin below 3.976484 in 0.0000008996560058 to 0.0000008996560059
+coarse upper bound 33459712727472/8414398322113
+coarse positive margin 1892509297673/2103599580528250000
+PASS
+PASS checks/check_layers.py
+base vertices 17 sloping edges 19 heights 0 1/3 1/2
+band vertices 18 sloping edges 33 heights 0 1/20 1/19 1/17 1/16 1/14 1/13
+central vertices 6 sloping edges 10 heights 0 1/16 1/13
+D_I vertices 12 sloping edges 6 heights 0 1/2
+I domain 5/12 slabs 8 distinct test heights 49 P(1/2) 19/64
+second vertices 12 sloping edges 16 heights 1/5 1/4 1/3 1/2
+D_II vertices 10 sloping edges 5 heights 0 1/2
+II domain 1/8 slabs 4 distinct test heights 25 P(1/2) 13/192
+PASS

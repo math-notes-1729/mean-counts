@@ -1,0 +1,23 @@
+[
+  {
+    "id": "MeanCounts2026rc4",
+    "type": "manuscript",
+    "title": "Mean counts of Egyptian fractions over prime and integer denominators",
+    "genre": "Working paper",
+    "version": "2.3.1-rc.4",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "language": "en",
+    "number-of-pages": "36",
+    "URL": "https://github.com/math-notes-1729/mean-counts",
+    "keyword": "Erdős–Straus equation, Egyptian fractions, unit fractions, prime denominators, analytic number theory",
+    "note": "Version 2.3.1-rc.4. Anonymous manuscript. AI-assisted. Not peer reviewed."
+  }
+]

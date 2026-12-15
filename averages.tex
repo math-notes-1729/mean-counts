@@ -1,0 +1,2662 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=8mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,xcolor,hyperref}
+\definecolor{ink}{HTML}{152D40}
+\definecolor{accent}{HTML}{00645F}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Mean counts of Egyptian fractions over prime and integer denominators},pdfauthor={},pdfsubject={Anonymous working paper on the Erdos-Straus equation and prime denominators, version 2.3.1-rc.4},pdfkeywords={Erdos-Straus equation, Egyptian fractions, unit fractions, 4/p, analytic number theory, Type I solutions, Elsholtz and Tao, partial Lean formalization}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000 \widowpenalty=6000
+\allowdisplaybreaks[2]
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}{1.3ex plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.8ex minus -.2ex}{.85ex plus .2ex}{\normalfont\normalsize\bfseries\color{accent}}}
+\def\ps@paper{\def\@oddhead{\footnotesize\sffamily\color{accent}UNIT FRACTIONS\hfill\color{ink}Mean counts and local densities}
+\let\@evenhead\@oddhead\def\@oddfoot{\footnotesize\sffamily\color{ink}Working paper 2.3.1-rc.4\enspace / \enspace 16 December 2026\hfill\textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\noindent{\color{accent}\rule{\linewidth}{1pt}}
+\begin{center}\vspace{4pt}
+{\LARGE\bfseries\color{ink}Mean counts of Egyptian fractions\\over prime and integer denominators\par}
+\vspace{3pt}
+\end{center}
+
+\noindent\begingroup\small\color{ink}
+\textbf{\color{accent}Working paper for critical review.}
+Under human direction, AI systems developed the main mathematical arguments
+and drafted the manuscript. The proofs have not undergone full human verification
+or peer review. Lean proofs cover selected steps only.\par
+\smallskip\noindent{\footnotesize{\color{accent}Keywords.}
+Erd\H{o}s--Straus equation, Egyptian fractions, prime denominators, mean values.}\par\endgroup
+\smallskip
+
+\begin{abstract}
+We count ordered representations of $m/n$ by three positive unit fractions
+with one or two prescribed denominators divisible by $n$. For the first
+type we bound the sum over primes $p\le X$ by $O(X\log^2 X)$,
+uniformly in the choice of numerator at each prime. For numerator
+four this removes the factor $\log\log X$ in the upper bound of
+Elsholtz and Tao and matches their lower bound in order of magnitude.
+A mean square for symmetric integral matrices controls the part where
+neither divisor parameter is short. At every prime power an explicit bijection identifies the two
+local counts at a prescribed residue for reduced fractions, but their real volumes are $5/12$ and
+$1/8$. Combining the matrix estimate with seven progressions gives an
+explicit upper bound for the prime mean. We separate this bound from a
+conditional asymptotic requiring distribution of primes to level one.
+For numerator four we also obtain a joint Gaussian law for prime
+factor counts over reduced integer denominators. Over primes we
+prove it in a subregion and bound all full-domain weak limits above
+and below by constant multiples of Gaussian measure.
+\end{abstract}
+
+\section{The counting questions}
+Write $F_j(m,n)$ for the number of ordered triples with
+$m/n=1/x+1/y+1/z$, subject to
+\[
+ {\rm I}:\quad n\mid x,\ (n,yz)=1,\qquad
+ {\rm II}:\quad n\mid y,\ n\mid z,\ (n,x)=1 .
+\]
+All variables are positive integers. The positions are fixed, and ties
+are allowed. Write $L=\log X$, and let $\tau$ and $\omega$ count positive
+divisors and distinct prime factors, respectively. For each prime $p$ let $f(p)$ count all
+ordered representations of $4/p$. Then
+\[
+ f(p)=3F_{\rm I}(4,p)+3F_{\rm II}(4,p).
+\]
+For odd $p$ this is \cite[(1.4)]{ET}. For $p=2$ the least denominator
+is $1$, and the two remaining reciprocals sum to $1$, forcing both
+denominators to be $2$. The three permutations give the same identity.
+
+Elsholtz and Tao \cite[Theorem~1.1 and the discussion following it]{ET}
+proved that the Type II sum over primes has order $XL^2$. For Type I
+they obtained
+\[
+ XL^2\ll\sum_{p\le X}F_{\rm I}(4,p)\ll XL^2\log L
+\]
+and conjectured that the final factor $\log L$ could be removed.
+Our comparison is with that explicit bound. The difficulty lies
+in the very short progressions. We change the
+parameter used to count primes and treat the range where no divisor
+is short by a mean square for symmetric matrices.
+
+\begin{theorem}\label{th:order}
+With an absolute implied constant,
+\[
+ \sum_{p\le X}\max_{m\ge1}F_{\rm I}(m,p)\ll XL^2,\qquad
+ \sum_{p\le X} F_{\rm I}(4,p)\asymp XL^2 .
+\]
+Moreover
+$\displaystyle\limsup_{X\to\infty}(XL^2)^{-1}\sum_{p\le X} f(p)
+ <3.976484$.
+\end{theorem}
+By Proposition~\ref{prop:formal} the maximum is exactly $F_{\rm I}(1,p)$,
+since scaling gives an injection for every $m$ and $m=1$ is allowed.
+The lower bound in the second assertion is due to Elsholtz and Tao. The
+first assertion is proved in Sections~\ref{sec:labels}--\ref{sec:edge}.
+The explicit bound needs the additional density argument in
+Sections~\ref{sec:local}--\ref{sec:last}. In particular the numerical
+calculation plays no role in the order bound. A mean count does not
+show that each prime contributes.
+
+\begin{theorem}\label{th:rat}
+Fix $m,q\ge1$ and $r\bmod q$ with $(m,q,r)=1$. Put
+$v_{\rm I}=5/12,\ v_{\rm II}=1/8$. Then
+\[
+ \sum_{\substack{n\le X,\ n\equiv r\bmod q\\(m,n)=1}}F_j(m,n)
+ \sim \frac{2v_j}{mq}\mathcal C(m;q,r) XL^3 ,
+\]
+where the common positive product is given in \eqref{eq:local}.
+The ratio of the two sums tends to $10/3$. Over all $n\le X$ without
+the coprimality condition it tends instead to
+$(10/3)\prod_{\ell\mid m}(\ell+1)/(\ell+2)$, in particular $5/2$ for $m=4$.
+\end{theorem}
+
+\section{Coordinates for the two types}\label{sec:labels}
+We adapt the coordinates of Elsholtz and Tao
+\cite[Propositions~2.2 and~2.6]{ET}. We retain the numerator $m$,
+keep track of equal denominators and specify the inverse maps.
+The counts below use these maps with the indicated coprimality tests.
+Work first on $X/2<n\le X$ with $y\le z$. Divide $(x/n,y,z)$ in
+Type I or $(x,y/n,z/n)$ in Type II by their gcd $d$, obtaining $(u,v,w)$.
+Clearing denominators gives respectively
+\[
+ md uvw=vw+nu(v+w),\qquad md uvw=nvw+u(v+w).
+\]
+The coprimalities imply that each variable divides the product of the
+other two. Thus at each prime the nonzero valuations, if present, form
+an equal pair. Uniquely $(u,v,w)=(ab,ac,bc)$ with $a,b,c$ pairwise
+coprime and $a\le b$. Put $D=md$. In both cases $b=ce-a$.
+Indeed the two equations become $Dabc=n(a+b)+c$ and
+$Dabc=a+b+nc$, respectively. In the first one $(c,n)=1$.
+The resulting exact conditions, in addition to the interval for $n$, are
+\begin{align}
+ {\rm I}:\quad &m\mid D,\quad ef=a^2D+1,\quad (c,af)=1,\quad
+ ce\ge 2a,\quad n=aDc-f,\label{I}\\
+ {\rm II}:\quad &(a,c)=(e,ad)=1,\quad ce\ge 2a,\quad
+ n=(macd-1)e-ma^2d .\label{II}
+\end{align}
+\begin{proposition}[Type I coordinates and scaling]\label{prop:formal}
+For all positive $m,n$ and every ordered triple of positive integers,
+the Type I equation with $y\le z$ holds if and only if it comes from
+exactly one positive tuple $(a,b,c,d,e,f)$ satisfying \eqref{I},
+$D=md$, $ce=a+b$, via $(x,y,z)=(nabd,acd,bcd)$.
+Here the interval restriction on $n$ is omitted.
+Without imposing $y\le z$, the map
+$(x,y,z)\mapsto(mx,my,mz)$ injects the Type I solutions for $m/n$
+into those for $1/n$.
+\end{proposition}
+
+\begin{proof}
+For Type I put $f=aDc-n$. Then $bf=an+c>0$ and $ef=a^2D+1$ by $Dabc=n(a+b)+c$.
+Conversely $b=ce-a\ge a$ and the two equations in \eqref{I} imply
+$bf=an+c$ and $ne+1=abD$. Thus $(n,abD)=1$, while $(c,f)=1$ gives $(n,c)=1$.
+Moreover $(a,e)=(a,c)=1$ gives $(a,b)=(b,c)=1$. Substitution yields the required triple.
+Recover $g=(y,z)=dc$, $a=y/g$, $b=z/g$, $d=x/(nab)$ and $c=g/d$,
+then $e,f$ by their defining equalities. This proves uniqueness.
+For the scaling assertion write $x=nu$. Then $muyz=yz+nu(y+z)$ and $(n,yz)=1$,
+so $(n,m)=1$. Scaling preserves both divisibility tests, divides the sum by $m$
+and is injective by cancellation.
+\end{proof}
+For Type II, the second equation for $Dabc$ gives $c\mid a+b$.
+Writing $e=(a+b)/c$ gives $n=mabd-e$. Since $(n,abd)=1$,
+we obtain $(e,ad)=1$. Conversely, given \eqref{II}, set $b=ce-a$.
+Then $b\ge a$ and $(a,b)=(b,c)=1$, since $(a,c)=(a,e)=1$.
+Also $(e,b)=(e,a)=1$, hence $(n,abd)=1$. Direct substitution gives
+$(x,y,z)=(abd,nacd,nbcd)$. The inverse takes
+$g=(y/n,z/n)$, then $a=y/(ng)$, $b=z/(ng)$, $d=x/(ab)$,
+$c=g/d$ and $e=(a+b)/c$. In particular $(m,n)=(m,e)$.
+
+\paragraph{Exact finite counts.}
+For either type give a row with $y\le z$ weight $1+\mathbf1_{y<z}$.
+This is exactly the number of orderings of its last two entries.
+In I the keys $(a,D,f,c)$ have
+\[
+ aDc\le4n,\qquad f\mid a^2D+1,\quad f\le3n .
+\]
+Indeed $2a\le ce$ implies $2f/(aDc)\le1+1/(a^2D)$,
+so $aDc\le4n$ when $a^2D\ge2$. Otherwise $a=D=1$ and $f\le2$.
+In II put $K=macd$. We have $Ke=n+e+ma^2d\le n+e+Ke/2$.
+For $K\ge3$ this gives $Ke\le6n$. If $K\le2$, positivity forces
+$K=2$, $a\le2$ and $ma^2d=Ka/c\le4$. Thus $Ke\le10n$ in all cases.
+For $n\le X$ these bounds give finite ranges before testing the
+exact equations. Each list can be restricted by any condition on $n$.
+
+In particular, the injective scaling proves an identity for each $X$,
+\[
+ \max_{(m_p)_{p\le X}}\sum_{p\le X} F_{\rm I}(m_p,p)
+       = \sum_{p\le X} F_{\rm I}(1,p).
+\]
+The maximum is over positive integers chosen independently at the primes.
+For the full count, no prime $p$ divides all three denominators since
+$4>3$. If none is divisible by $p$, clearing denominators forces
+$p\mid4$. For $p=2$ the equation after cancellation would then equate
+an even number and an odd one. Thus a unique cyclic permutation places
+each ordered triple in one of the two specified types. This also treats
+ties. Appendix~\ref{app:checks} describes finite checks on the counts.
+
+For fixed $m$ the excluded edges $a=D=1$ in I and $K\le2$ in II
+cost $O(X)$, since $f$ has at most two choices in the first case
+and $(a,c)$ at most three in the second, with all other entries
+determined by $n$ and this choice. For the remaining rows
+$n\asymp aDc$ and $n\asymp macde$, respectively. Ties force $a=b=1$
+and $ce=2$. Given $n,e$ the value of $D$ is $ne+1$ in I and $n+e$
+in II, at most two ties per type and per $n$. The logarithms of
+$a,c,D,e,f$ divided by $L$ are written
+$\alpha,\gamma,\delta,\lambda,\theta$ (use $d$ in place of $D$ in II).
+Up to $O_m(1/L)$ the limiting domains are
+\begin{align*}
+ \mathcal D_{\rm I}:\ &\alpha,\delta\ge0,\quad\gamma=1-\alpha-\delta\ge0,\quad
+ 0\le\theta\le1,\quad\lambda=2\alpha+\delta-\theta\ge0,\\
+ \mathcal D_{\rm II}:\ &\alpha,\gamma,\delta\ge0,\quad
+ \lambda=1-\alpha-\gamma-\delta\ge0,\quad 2\alpha+\delta\le1 .
+\end{align*}
+Use Lebesgue measure in $(\alpha,\delta,\theta)$ and
+$(\alpha,\gamma,\delta)$, respectively. Integrating
+$\min(1,2\alpha+\delta)$ on the unit triangle and $1-\alpha-\delta$
+on $2\alpha+\delta\le1$ gives the two volumes above.
+
+\section{A mean square for symmetric matrices}\label{sec:matrix}
+The estimate needed in Section~\ref{sec:sieve} controls the sum of
+the squared errors over all congruence classes. A collision count for
+$Mx=Ny$ alone would leave the main term in that sum. There is also
+a rank obstruction to a direct application of Keil's bilinear bound
+\cite[Theorem~1.1]{Keil}. In the variables given by the six matrix
+entries and the four column entries, the pencil of the two equations
+has blocks $A$ and $-A$, where
+\[
+ A=\begin{pmatrix}s&0\\t&s\\0&t\end{pmatrix}.
+\]
+For $(s,t)\ne(0,0)$ the minors $s^2,st,t^2$ give rank two for $A$.
+Adding two unused column variables leaves the pencil of rank
+four, within the first exceptional case of that theorem.
+
+Write $P=\operatorname{diag}(\rho,\rho^{-1})$, $\rho=\sqrt K$,
+$1\le K\le B$, $U=BT$, $T_*=B^{3/2}$ and $\mathcal L=\log(3B)$.
+Take fixed smooth compactly supported weights
+$\Phi(M)=\Phi_0(PMP/B)$ and $\psi(x)=\psi_0(P^{-1}x/T)$,
+where the first base support is inside the positive definite cone and
+the second avoids zero. Matrix coordinates are $11,12,22$.
+For a positive integer $l\le\sqrt B$ and classes $(M_0,x_0)\bmod l$ put
+\[
+ I(u)=\int \Phi(M)\psi(M^{-1}u)\,\frac{dM}{\det M},\qquad
+ \zeta_l=\zeta(2)\prod_{\ell\mid l}(1-\ell^{-2}),
+\]
+\[
+ R(u)=\sum_{\substack{Mx=u\\(M,x)\equiv(M_0,x_0)\bmod l}}\Phi(M)\psi(x),
+ \qquad H(u)=\frac{\mathbf1_{u\equiv M_0x_0\bmod l}}{l^3\zeta_l}I(u).
+\]
+Here and below $\ell$ denotes a prime, and $x$ runs over integral
+columns in the defining sum for $R$. Matrices in sums are integral
+and symmetric. Then $I\ll B$ and $|Pu|\ll U$ on the output support.
+
+\begin{theorem}\label{th:J}
+For $T\ge\sqrt B$, with $C$ absolute,
+\begin{equation}\label{J}
+ \sum_{M_0,x_0\bmod l}\ \sum_{u\ {\rm primitive}} |R(u)-H(u)|^2
+ \ll K B^3 T^2\mathcal L^C .
+\end{equation}
+For $T\to\infty$, $\rho\ll T<\sqrt B$, the right side may be
+multiplied by $1+B/T^2$. Constants use only the supports, finitely
+many derivative bounds and the constant in $\rho\ll T$.
+\end{theorem}
+The sum includes all $l^5$ classes. A primitive column has coprime
+coordinates. For bounded $B$ the claim follows by counting boundedly
+many matrices and $O(T^2)$ columns. We use $e(t)=\exp(2\pi i t)$
+and the negative sign in the Fourier transform.
+
+\subsection{Short columns and cubic forms}
+For $T\le T_*$ temporarily allow the column weight to meet zero.
+Write $x=hy\ne0$ with $y$ primitive, $h>0$ and
+$|P^{-1}y|\asymp Y\ll T/h$ in dyadic shells. Regard $X_y=y_1s+y_2t$
+as a linear form, and similarly write $A_\alpha$ for a frequency.
+Poisson summation in the matrices gives
+\[
+ \sum_{M\equiv M_0(l)}\Phi(M)e(h\alpha\cdot My)
+ =l^{-3}\sum_{m\in\mathbb Z^3}e(m\cdot M_0/l)
+       \widehat\Phi(m/l-hX_y A_\alpha).
+\]
+Here $m$ denotes a quadratic form. The terms with $m(y^\perp)=0$,
+$y^\perp=(-y_2,y_1)$, are exactly $m=X_y A_j$ for integral $j$
+by primitivity. Call them aligned. Inverting their Fourier series,
+grouping $j$ modulo $l$ and unfolding all translates, gives at $u$
+\begin{equation}\label{align}
+ \frac1l\mathbf1_{h\mid u}\mathbf1_{M_0y\equiv u/h(l)}I_y(u/h),
+ \qquad I_y(v)=\int\Phi(M)\delta_0(My-v)\,dM .
+\end{equation}
+Divisibility of a vector means divisibility of both coordinates.
+We use $\delta_0$ for Dirac mass in the indicated dimension.
+
+We bound the other terms in the joint $L^2$ norm over classes and
+the frequency torus. Fix $h$, set $g=(h,l)$ and $l'=l/g$. In the
+square, summing over $x_0$ requires $y\equiv z\bmod l'$ for the two
+columns. Summing over $M_0$ gives $l^3$ and requires $m\equiv n\bmod l$.
+On each piece $\beta=lh\alpha-j\in[0,1)^2$ translate the two frequencies
+by $X_y A_j,X_z A_j$. Their difference is now divisible by $l'$,
+and for given $y,z,j,m$ the second frequency still lies in one class
+modulo $l$. The change of area and the number of pieces cancel.
+
+On a dyadic Fourier shell $H_1\ge1$ put $D_1=lH_1$. Each amplitude
+is $O_N(B^3 l^{-3}H_1^{-N})$ and the coefficient errors are
+\[
+ |m-X_y A_\beta|\ll D_1(K/B,1/B,1/(BK)).
+\]
+The tail $H_1>B^{1/16}$ is negligible by taking $N=600$,
+since there are $O(B^4)$ columns and $O((1+lH_1)^3)$ choices per
+column at each point. Otherwise
+$1\le |m(y^\perp)|\ll D_1Y^2/B$, so $Y\gg B^{7/32}$.
+This excludes $y_2=0$ and implies $Y\gg\rho$. There are $O(Y^2)$
+columns. Solving with the first two coefficients if $|y_1|\gg\rho Y$,
+and the last two otherwise, traps $\beta$ in a rectangle of sides
+$O(D_1\rho/(BY))$ and $O(D_1/(\rho BY))$. Both are $o(1)$.
+
+For $z=\pm y$ there are $O(D_1Y^2/B)$ choices for $m$ per column.
+Indeed at fixed nonzero value on $y^\perp$ two possibilities differ
+by $X_y A_i$ and the rectangle bound leaves $O(1)$ integer $i$.
+Then $n$ is within $O(D_1)$ of $\pm m$ in one class modulo $l$,
+giving $O(H_1^3)$ possibilities. For independent columns form
+\[
+ F=X_y n-X_z m,\qquad F(y^\perp)=-\det(y,z)m(y^\perp)\ne0.
+\]
+The coefficients of $F/l'$ are bounded componentwise by
+$O(g H_1Y/B)(\rho^3,\rho,\rho^{-1},\rho^{-3})$.
+For fixed $F,y$, the determinant is a signed divisor of $F(y^\perp)$.
+Since $y$ is primitive, possible $z$ at fixed determinant differ by
+multiples of $y$, giving $O(1)$ choices. For fixed $y,z,F$ the differences
+of two solutions are $(X_y A_i,X_z A_i)$ with integral $i$ by Gauss's
+lemma. Again only $O(1)$ are possible.
+
+Here is the divisor estimate used in summing over cubics $G=F/l'$,
+with content $d_G$. We have
+\[
+ \sum_{y:\,G(y^\perp)\ne0}\tau(|G(y^\perp)|)
+       \ll Y^2\tau(d_G)\mathcal L^{C}.
+\]
+Fix nonzero $y_2$. The content as a polynomial in $y_1$ divides
+$d_G |y_2|^3$. With $R_0=\rho Y$ all values are $O(R_0^{C_0})$.
+For $1\le n\ll R_0^{C_0}$,
+\begin{equation}\label{pack}
+ \tau(n)^j\ll_{j,C_0}\sum_{\substack{d\mid n\\d\le\sqrt{R_0}}}
+                      \tau(d)^{C_j}.
+\end{equation}
+There are boundedly many prime factors exceeding $\sqrt{R_0}$ with
+multiplicity. Pack the rest greedily into products at most $\sqrt{R_0}$.
+Successive packets have product exceeding that threshold, so boundedly
+many packets suffice. Take the packet with most divisors.
+A primitive polynomial of degree at most three has roots modulo
+$\ell^a$ in at most three classes modulo $\ell^{\lceil a/3\rceil}$.
+Otherwise interpolation at four roots has denominators of valuation
+at most $3(\lceil a/3\rceil-1)<a$, forcing all coefficients divisible
+by $\ell$. Thus for the number of roots $r(d)$,
+$\sum_{a\ge1}(a+1)^{C_j} r(\ell^a)/\ell^a\ll 1/\ell$.
+Counting along $y_1$ costs $O(R_0 r(d)/d)$ for $d\le\sqrt{R_0}$.
+Euler products and Mertens' theorem now suffice, followed by summing
+$\tau(|y_2|^3)\le\tau(|y_2|)^3$. Throughout, fixed divisor moments
+cost at most powers of the logarithm by the same Euler product bound.
+
+Sum $\tau(d_G)$ using the first nonzero coefficient and the ordinary
+divisor sum. With $d_1=H_1Y/B$, the number of independent pairs is
+at most a constant times
+\[
+ Y^2\mathcal L^C\tau(l')
+ (g d_1\rho^3+g^2d_1^2\rho^4+g^3d_1^3\rho^3+g^4d_1^4).
+\]
+The constant term in the box product is absorbed by the longest side
+since $G\ne0$. Dividing the parenthesis by $H_1^4 K Y^2/B$ bounds
+its terms by $O(g),O(g^2),O(g^3/h),O(g^4/h^2)$, using
+$Y\gg\rho$, $K\le B$, $Y\ll B^{3/2}/h$. Multiply the pair counts
+by $l^3$, the area $O(D_1^2/(B^2Y^2))$ and the squared amplitude.
+After summing norms in $H_1$ this gives
+\[
+ \ll K^{1/2}B^{3/2}Y\mathcal L^C(1+g\sqrt{\tau(l')/l}).
+\]
+Sum first over dyadic $Y$, then over $h\ll\rho T$. Since
+$\sum_{h\ll\rho T}(h,l)/h\ll\mathcal L\tau(l)$ and
+$\tau(l)^{3/2}\ll\sqrt l$, the square of the total norm is within
+\eqref{J}, even on all outputs.
+
+\subsection{Aligned frequencies and the lattice error}
+For $u\ne0$, $|Pu|\asymp BR$, $h\mid u$, put $Y=R/h$. Over primitive
+classes $y_0\bmod l$ write
+\[
+ A_{y_0}=\sum_{\substack{y\ {\rm primitive}\\y\equiv y_0(l)}}\psi(hy)I_y(u/h),
+ \quad a_{y_0}=\frac{I(u)}{l^2\zeta_l},\quad
+ (\mathcal T_h A)_{M_0,x_0}=
+ \frac1l\!\!\sum_{\substack{hy_0\equiv x_0(l)\\M_0y_0\equiv u/h(l)}} A_{y_0}.
+\]
+In the last sum $y_0$ is primitive modulo $l$, meaning that
+$(y_{01},y_{02},l)=1$. There are $l$ possible matrices per $y_0$, so
+$\|\mathcal T_h A\|_2\le l^{-1/2}\|A\|_1$, and
+$\|\mathcal T_1 A\|_2=l^{-1/2}\|A\|_2$.
+The continuous integral over $y$ is $I(u)$ by the change $x=hy$.
+On $|P^{-1}y|\asymp Y$ the weight has normalized first derivatives
+and size $O(B/Y^2)$, by solving for two matrix entries with the larger
+normalized column coordinate. For $Y\ge\rho$,
+\begin{equation}\label{mesh}
+ \|A-a\|_1\ll B\min(1,\mathcal L l\rho/Y),\qquad
+ \|A-a\|_2\ll B\mathcal L\rho/Y .
+\end{equation}
+Indeed put $a_*=\rho Y$, $b_*=Y/\rho$. Remove the size factor and
+invert the gcd with $k\ll a_*$ coprime to $l$. In one class the
+grid error is $O(1+a_* /(kl))$ by one-dimensional variation twice.
+For $k\le a_*/l$ this gives errors $O(l a_*/k)$ and $O(a_*/k)$ in
+the two norms. Above the cut each class has bounded mass and the
+total is $O((a_*/k)(1+b_*/k))$, including the integral. To see
+the second norm explicitly, let $E_k$ be this error vector. Here
+$a_*/k\gg1$ and $b_*/k\le\min(l,a_*/k)$, whence
+\[
+ \|E_k\|_1\ll la_*/k,\qquad
+ \|E_k\|_2^2\le\|E_k\|_\infty\|E_k\|_1
+ \ll (a_*/k)(1+b_*/k)\ll(a_*/k)^2
+\]
+with the same bounds as below the cut. The integral
+tail costs $O(Y^2/a_*)$ in total. Restore the size and use the trivial
+$O(Y^2)$ lattice count for the first minimum.
+For $Y<\rho$ nonzero $y_2$ requires $Y\gg\rho$ and costs $O(B)$
+in the first norm. The axis has only $(\pm1,0)$ and costs
+$O(BK)\mathbf1_{h\asymp\rho R}$. For primitive $u$ only $h=1$
+is needed. With $R\asymp T\gg\rho$ and $T$ large the axis disappears
+and the second bound of \eqref{mesh} still holds up to constants.
+Then $\mathcal T_1 a=H$ and summing over $O(U^2)$ outputs costs
+$O(K B^4\mathcal L^2/l)$ in squared error. This proves the short case.
+
+\subsection{Long columns and the critical length}
+For $T\ge T_*$ apply Poisson summation in $x$ instead. In the series
+$\sum_u R(u)e(\alpha\cdot u)$ each $M\equiv M_0(l)$ contributes
+\begin{equation}\label{cent}
+ \frac{T^2\Phi(M)}{l^2}
+ \sum_{\gamma\in l^{-1}M^{-1}\mathbb Z^2}
+ e(\gamma\cdot Mx_0)
+ \widehat\psi_0((PMP/B)UP^{-1}(\gamma-\alpha)).
+\end{equation}
+Write $l\gamma=v/n\bmod1$, with $v$ primitive modulo $n$, so
+$Mv=0\bmod n$. Set $D_*=B/(Kl)$. The centres of order $n\le D_*$
+including translates are separated by at least $U/(\rho l D_*^2)\ge1$
+in the scaled metric. A sum of kernels bounded by
+$c_\gamma(1+|UP^{-1}(\gamma-\alpha)|)^{-5}$ therefore has squared
+norm $\ll U^{-2}\sum_{\gamma\bmod1}c_\gamma^2$ for periodic coefficients,
+by Cauchy and unfolding.
+
+Replace the low-order matrix sums in each class modulo $ln$ by integrals
+divided by $(ln)^3$. In normalized coordinates the longest mesh is
+$n/D_*$. Matrix Poisson summation gives an error at most
+\[
+ O\big((B/(ln))^3 (n/D_*)^4(1+|UP^{-1}(\gamma-\alpha)|)^{-5}\big)
+\]
+before the factor $T^2/l^2$, by four derivatives and positive
+definiteness. Put $g=(l,n)$. There are $l^3/g^2$ admissible classes
+$M_0$ since $M_0v=0\bmod g$, and $ng^2$ lifts per class, by solving
+two independent linear equations modulo $n/g$. Thus the continuous
+coefficient at $\gamma$ is
+\[
+ b_\gamma=\frac{\sum_{M\bmod ln,\ M\equiv M_0(l),\ Mv\equiv0(n)}
+                    e(\gamma\cdot Mx_0)}{l^2(ln)^3}.
+\]
+The phase-free bound $g^2/(l^5n^2)$ has squared sum over classes at
+most $g^2/(l^5n^4)$. Counting at most $l^2n^2$ centres per order, the
+replacement error squared is
+\[
+ \ll B^4T^2\sum_{n\le D_*}\frac{g^2}{l^3n^2}(n/D_*)^8
+ \ll B^4T^2/(lD_*)=KB^3T^2.
+\]
+After inversion the continuous contribution is
+$I(u)b_\gamma e(-\gamma\cdot u)$. We need a second expression
+\begin{equation}\label{bg}
+ b_\gamma=\frac1{l^5n^2}
+       \sum_{w\bmod l:\ nw\equiv x_0(l)} e(n\gamma\cdot M_0w).
+\end{equation}
+If $g\nmid x_0$, translation by $(ln/g)$ times a symmetric matrix
+cancels the original sum. If $M_0v\not\equiv0\bmod g$, translating
+$w$ by multiples of $l/g$ cancels the new sum. Otherwise there are
+$g^2$ choices of $w$ and the displayed phases agree.
+
+At $T=T_*$ compare the low-order approximation on \emph{all} outputs
+with $J_*(u)=\sum_{h\mid u,\ h\le D_*}\mathcal T_h a$.
+In the expansion of $J_*/I$ (meaning its arithmetic factor) in
+$e(-\gamma\cdot u)$, a term must have $h=nk$. Indeed the progression
+is $u\equiv hM_0y_0\bmod hl$. Its Fourier coefficient, summed over
+$h$, is
+\[
+ \frac1{l^5 n^2\zeta_l}\sum_{k\le D_*/n}\frac1{k^2}
+ \sum_{\substack{y_0\ {\rm primitive}\bmod l\\nky_0\equiv x_0(l)}}
+                    e(nk\gamma\cdot M_0y_0).
+\]
+Completing the $k$-sum gives \eqref{bg}, since for any function $f$
+on residue vectors,
+\[
+ \sum_{k\ge1}k^{-2}\sum_{y_0\ {\rm primitive}\bmod l} f(ky_0)
+ =\zeta_l\sum_{w\bmod l} f(w).
+\]
+Indeed with probabilities proportional to $k^{-2}$ the valuation $i$
+at $\ell$ has probability $(1-\ell^{-2})\ell^{-2i}$. Multiplying a
+uniform primitive column by such a $k$ gives the uniform law modulo
+each prime power, including its zero vector, independently.
+The inner sum as a vector over classes has squared norm at most
+$l^3 l^2(l,nk)^2\le l^7$ by fibre size. Thus the omitted coefficient
+has norm $O(l^{-3/2}n^{-2} n/D_*)$. The Fourier kernel of $I$ is the
+matrix integral in \eqref{cent} with size
+$O_j(B^3T^2(1+|UP^{-1}(\gamma-\alpha)|)^{-j})$ before normalization.
+Separation bounds the squared difference by
+\[
+ \ll B^4T^2\sum_{n\le D_*}
+   \frac{l^2n^2}{l^3n^4}(n/D_*)^2\ll KB^3T^2.
+\]
+If $D_*<1$ both low sums are empty.
+
+At zero the zero column has total mass $O(B^3)$ and
+$\|J_*(0)\|_2\ll BD_*/\sqrt l$. The nonzero aligned columns vanish
+there. At $u\ne0$ on the shell above, \eqref{mesh} bounds the class
+norm of the aligned sum minus $J_*$ by
+\[
+ \ll \frac{B}{\sqrt l}\sum_{h\mid u}
+ \left(\mathbf1_{h>D_*}+\mathcal L\min(1,l\rho h/R)
+                  +K\mathbf1_{h\asymp\rho R}\right).
+\]
+For both coordinates nonzero, multiples of $[i,j]$ in the rectangle
+number $O((BR)^2/[i,j]^2)$. For $b(i)=\min(1,i/V)$,
+\[
+ \sum_{i,j}\frac{b(i)b(j)}{[i,j]^2}\le
+ \sum_{d\ge1}d^{-2}\left(\sum_{a\ge1}b(da)/a^2\right)^2\ll V^{-1}.
+\]
+Split at $d=V$ and bound the inner sum below that cut by
+$O((d/V)\log(2V/d))$. The shell costs
+$O(B^4R^2 l^{-1}(D_*^{-1}+\mathcal L^2 l\rho/R+K^2/(\rho R)))$.
+The axes cost $O(B^2K^2U_*\rho\mathcal L^C/l)$ by the divisor
+second moment, $U_*=BT_*$. Summing to $R\ll T_*$ and including the
+nonaligned bound proves that the part of \eqref{cent} with $n>D_*$
+has joint squared norm $O(KB^6\mathcal L^C)$ at $T_*$.
+
+Choose a nonnegative matrix majorant and take the base column weight
+to be the autocorrelation of a real bump of nonzero integral. Its
+Fourier transform is nonnegative and positive near zero. On squaring
+and summing over classes, the phases leave exactly the conditions
+$M\equiv M'\bmod l$ and $M\gamma-M'\gamma'\in\mathbb Z^2$,
+with factor $l^2$. Thus ordered pairs of high centres, counted with
+their matrices modulo integer translations of the centres, satisfying
+these conditions and within scaled distance $c/U_*$ in the
+$P^{-1}$ metric, number
+\[
+ \ll l^2 K B^5\mathcal L^C .
+\]
+Each contributes $\gg T_*^4/(l^2 U_*^2)$ for sufficiently small $c$.
+Within each label $(M,lM\gamma)\bmod l$, partition the scaled torus
+into cells of diameter below $c/U_*$ and comparable side lengths.
+By $2ab\le a^2+b^2$, enlarging the radius to $r/U_*$ costs
+$O((1+r)^2)$. For general $T\ge T_*$ and the original weights sum
+over classes before taking absolute values. More precisely, cut each
+translated kernel into shells in $|UP^{-1}(\gamma-\alpha)|$.
+The cuts are independent of $x_0$. For the square of one shell
+the sum over $x_0$ is therefore still exactly
+\[
+ l^2\mathbf1_{M\gamma-M'\gamma'\in\mathbb Z^2}.
+\]
+Only after this sum do we majorize the remaining amplitudes.
+We sum the resulting $L^2$ norms over shells. A dyadic kernel majorant
+of radius $H_1/U$, $H_1\le U/(10\rho)$, now gives squared norm
+\[
+ \ll_j \frac{T^4}{l^2}H_1^{-2j}\frac{H_1^2}{U^2}
+   (1+H_1T_*/T)^2 l^2 K B^5\mathcal L^C
+ \ll_j H_1^{4-2j} K B^3T^2\mathcal L^C.
+\]
+For larger radii use $O(B^3)$ matrices, $O(l^2 B^2)$ centres per
+matrix and $O((1+\rho H_1/U)^2)$ translates per centre at a point.
+Taking $j=40$ absorbs even all classes.
+
+Finally, on primitive $u$ we may assume $M_0x_0$ primitive modulo
+$l$, as otherwise both original terms vanish. Then \eqref{bg}
+vanishes unless $(n,l)=1$. Summing the $l^2$ lifts forces
+$u\equiv M_0x_0\bmod l$. Summation over primitive $v\bmod n$ gives
+$\sum_{d\mid(n,u_1,u_2)}d^2\mu(n/d)=\mu(n)$ by inversion. The
+low-order approximation is therefore $I(u)/l^3$ times
+$\sum_{n\le D_*,(n,l)=1}\mu(n)/n^2$ on compatible classes.
+Completing to $1/\zeta_l$ costs $O(B/(l^3D_*))$ per class.
+There are at most $l^3$ compatible classes per $u$, so the squared
+cost is $O(B^4T^2/(l^3D_*^2))$. This proves Theorem~\ref{th:J}.
+
+\section{The large-divisor range}\label{sec:sieve}
+Set $t=\min(e,f)$, $th=1+a^2D$, and distinguish the two assignments
+of $f$. In dyadic intervals $a\asymp A$, $D\asymp D_0$, $t\asymp F$ put
+\[
+ Q=AD_0,\quad B=\sqrt{D_0},\quad T=\sqrt{F/B},\quad
+ S=A/T,\quad W=S/T=AB/F,\quad Q=BUS.
+\]
+First take $F\ge\max(A,D_0)$ and $\log W\ge L^{1/3}$. Thus
+$\sqrt B\le T\le S\le U$, $W\le B$. The matrix and columns
+\[
+ M_*=\begin{pmatrix}t&aD\\aD&Dh\end{pmatrix},\quad
+ x_*=(1,0)^{\mathsf T},\qquad z_*=(h,-a)^{\mathsf T}
+\]
+satisfy $Mx=u$, $u\cdot z=1$, $a=-\det(x,z)$, $D=\det M$,
+$t=M[x]$, $h=M[z]$, where $M[x]=x^{\mathsf T}Mx$. All simultaneous
+changes of oriented integral basis preserve these identities.
+Conversely the Gram determinant gives $th=1+a^2D$, and
+$hx-z=a(-(Mz)_2,(Mz)_1)^{\mathsf T}$. The basis $x,(hx-z)/a$
+recovers the displayed triple, so each label is one free orbit.
+
+Reduce the positive form by taking a shortest vector and translating
+the second basis vector to get $2|M_{12}|\le M_{11}\le M_{22}$.
+Choose dyadic $1\le K\le B$ with $M_{11}\asymp B/K$. The normalized
+matrix $PMP/B$ remains in a fixed compact subset of the cone, even
+after each of $K$ distinct integral shears along the first vector
+of sizes $0,\ldots,K-1$. Thus upper bounds may use smooth product
+majorants divided by $K$. We have
+$|P^{-1}x|\asymp T$, $|P^{-1}z|\asymp S$, $|Pu|\asymp U$.
+There are $O(US)$ pairs $u,z$, since for each of $O(S^2)$ primitive
+$z$ the line of $u$ has normalized spacing $\asymp S$. Each $u$
+has $O(1)$ choices of $z$ by the reverse spacing.
+
+For fixed $u,z$ with $u\cdot z=1$ the classes $Mx=u\bmod k$ are
+in bijection with
+\[
+ V_k=\{(a,D,t,h)\bmod k:th=1+a^2D\},\qquad
+ |V_k|=k^3\prod_{\ell\mid k}(1-\ell^{-2}).
+\]
+Indeed set $r=(-u_2,u_1)^{\mathsf T}$, $x=tz+ar$. Locally if $a$
+is a unit use Gram entries $(t,1,h)$ in the basis $x,z$. Otherwise
+$t$ is a unit and the basis $x,r$ has Gram matrix
+$\operatorname{diag}(t,tD)$. There are $k$ matrices per primitive
+$x\bmod k$. In particular for either assignment, the forbidden
+proportion for $n=caD-f\equiv0\bmod\ell$ is
+\begin{equation}\label{gc}
+ g_c(\ell)=
+ \begin{cases}(\ell-1)/(\ell(\ell+1)),&\ell\nmid c,\\
+ 1/(\ell+1),&\ell\mid c.\end{cases}
+\end{equation}
+Indeed $a=0$ never contributes. Otherwise with $v$ complementary to
+$f$ solve $c(fv-1)=af$. For $c\ne0$ each nonzero $f$ gives one $v$,
+and for $c=0$ take $f=0$ and arbitrary $v$.
+
+\subsection{Upper sieve}
+On squarefree integers supported on primes $>P_0$ extend $g_c$ and
+$b(\ell)=g_c(\ell)/(1-g_c(\ell))$ multiplicatively. Restrict sums to
+this support. With $G_c=\sum_{i\le Z}b(i)$ take
+\[
+ \lambda_i=\frac{\mu(i)}{G_c}\prod_{\ell\mid i}(1+b(\ell))
+                  \sum_{j\le Z/i,\ (i,j)=1}b(j).
+\]
+For the finite support $\mathcal S$ in this sum write
+$T_i=\sum_{j\in\mathcal S,\,i\mid j}b(j)$. Then
+$\lambda_i=\mu(i)T_i/(G_c g_c(i))$, since the complementary factors
+of $i$ are coprime to it and $b(i)/g_c(i)=\prod_{\ell\mid i}(1+b(\ell))$.
+In particular $\lambda_1=1$. The product
+$T_i/g_c(i)=T_i\sum_{u\mid i}1/b(u)$ counts distinct indices $j/u$
+in $\mathcal S$ with weight $b(j/u)$. Indeed the index $k=j/u$
+recovers $u=i/(i,k)$ by squarefreeness. This gives $|\lambda_i|\le1$.
+Expanding and interchanging the divisor sums gives
+\[
+ \sum_{\substack{i\in\mathcal S\\d\mid i}}\lambda_i g_c(i)
+ =\frac1{G_c}\sum_{\substack{j\in\mathcal S\\d\mid j}}
+ b(j)\sum_{d\mid i\mid j}\mu(i)=\frac{\mu(d)b(d)}{G_c}
+ \qquad(d\in\mathcal S).
+\]
+Using $g_c([i,j])=g_c(i)g_c(j)\sum_{d\mid(i,j)}1/b(d)$, we obtain
+\[
+ \sum_{i,j\in\mathcal S}\lambda_i\lambda_jg_c([i,j])
+ =\sum_{d\in\mathcal S}\frac1{b(d)}
+ \left(\frac{\mu(d)b(d)}{G_c}\right)^2=\frac1{G_c}.
+\]
+Uniformly in $c$, with $V(P_0)=\prod_{\ell\le P_0}(1-1/\ell)$,
+\begin{equation}\label{sel}
+ G_c=\log Z\,V(P_0)\prod_{\ell>P_0}\frac{1-1/\ell}{1-g_c(\ell)}
+ +O_{P_0}(1).
+\end{equation}
+Extend $b$ by zero and convolve out $1/n$. The remaining coefficients
+at $\ell,\ell^2$ are $O(\ell^{-2})$ outside the fixed primes and
+vanish at higher powers, so their absolute logarithmic moment converges.
+
+Without sieving, \eqref{J} and Cauchy over $u,z$ give main term
+$O(Q/K)$ and error
+\begin{equation}\label{raw}
+ \ll K^{-1/2}(US)^{1/2}B^{3/2}T L^C
+ = Q K^{-1/2} W^{-1/2} L^C
+\end{equation}
+after division by $K$. Thus each box has $O(Q)$ labels. For fixed $c$
+insert $(\sum_{i\mid n,\ i\le Z}\lambda_i)^2$ with $P_0=1$ and
+$Z=W^{1/100}$. This majorizes primes $n>Z$. At $l=[i,j]$ the
+main term is multiplied by $g_c(l)$ by the bijection above.
+Even charging \eqref{raw} once per class costs at most $Z^{12}$
+over all pairs, and $l\le\sqrt B$. Summing over dyadic $K$ yields
+$O(Q/\log W)$ prime labels, or
+$O(Q/(R\log W)+QL^C W^{-0.38})$ if only $K\ge R$ is counted.
+
+\section{The short edge and the order bound}\label{sec:edge}
+Put $w(n)=n/\varphi(n)$, $J=\log L$, $N=a^2D+1$. In the boxes
+above we need
+\begin{equation}\label{mom}
+ \sum_{a\asymp A,D\asymp D_0}\tau(N)w(aD)^2\ll QL .
+\end{equation}
+Majorize $w(aD)^2$ by $w(a)^2w(D)^2$ and expand the latter
+over squarefree divisors $i,k$ with local
+coefficient $(1-1/\ell)^{-2}-1\ll1/\ell$. The terms with either divisor above
+$Q^{1/4}$ cost $Q^{-1/4+o(1)}$ per pair by elementary divisor bounds.
+Otherwise substitute $a=ia'$, $D=kD'$. The new box has area
+$Q/(ik)\ge Q^{1/2}$, and $i^2k\le Q^{3/4}$. For nonempty boxes we
+may extend each new side to an initial interval of at least two
+integers at a bounded cost in area. Apply \cite[Proposition~1.4]{ET}
+to $\tau(i^2kD'(a')^2+1)$ to get $O((Q/(ik))L\log(2ik))$.
+The weighted sum converges.
+
+For context, Koukoulopoulos and Tao \cite[Theorem~1]{KT} bound the
+mean of the largest number of divisors in a unit logarithmic interval
+over consecutive integers. In the next lemma the argument runs through
+$a^2D+1$ with multiplicity, and the interval may be longer. We give
+the estimate for this sample directly.
+
+\begin{lemma}\label{balanced}
+Let $a\in[A,2A)$ and $D\in[D_0,2D_0)$, with $A,D_0\le X^6$
+and $\min(\log A,\log D_0)\ge L/J^{10}$. The number of divisors of
+$N$ in a logarithmic interval of length $O(L^{1/3})$, chosen separately
+for each pair, summed over the box, is $O(QL^{1-0.001})$.
+\end{lemma}
+\begin{proof}
+Group primes with $L^{0.4}\le\log p\le L^{0.7}$ by
+$\lfloor\log\log p\rfloor$. If at least $0.01J$ groups divide $N$,
+take one prime in each occupied group of the more frequent parity.
+Successive logarithms have ratio greater than $\mathrm e$. Partition
+each selected exponent list into adjacent pairs with a possible final
+singleton. Fixing the other exponents, two divisors in one product
+block differ in logarithm by at least $(1-1/(\mathrm e-1))L^{0.4}$
+by the last changed exponent. The fraction counted is at most
+$(2/3)^{0.005J}$, sufficient by \eqref{mom}.
+
+Put $z=\exp(L/J^{20})$, $H=\exp(L/J^{12})$ and let $N_0$ be the
+$z$-smooth part. If $N_0\ge H$, some divisor lies in $[H,Hz]$ using
+only these primes. As $Hz\le D_0$, counting $D$ along one class
+and using Rankin's bound gives at most
+\[
+ \ll QH^{-1/\log z}\prod_{p\le z}(1-p^{-1+1/\log z})^{-1}
+ \ll Q\exp(-J^8+O(J))
+\]
+pairs. Cauchy suffices since $\sum\tau(N)^2\ll QL^C$ by
+\eqref{pack} with packet size $Q^{1/8}$, counting along the longer
+side using at most $4\cdot 2^{\omega(r)}$ roots modulo $r$.
+
+For $N_0<H$ allow fewer than $0.01J$ occupied groups in any of
+$\le\exp(0.3J\log 2+O(1))$ patterns. Sum $b\mid N_0$ and apply the
+same packet bound to $N/N_0$ with divisor $r\le Q^{1/8}$.
+Then $(b,r)=1$, $br\le Q^{1/4}$, and $br\mid N$ costs
+$O(Q2^{\omega(r)}/(br))$ pairs. If $a$ is longer, average the
+root count modulo $b$ over $D$, using $b\le D_0$ and at most one
+$D$ per $a\bmod b$. The weighted harmonic sum over $r$ costs $J^{O(1)}$
+since $\sum_{z<p\le Q^{1/8}}1/p\le20\log J+O(1)$. The harmonic
+sum over $b$ costs $\exp((1-0.3+0.02)J+O(1))$ by Mertens, as each
+allowed group costs at most $1+o(1)$ in reciprocal primes.
+Now $0.72+0.3\log 2<0.93$.
+\end{proof}
+
+For $\rho_D(t)=\#\{a\bmod t:Da^2+1\equiv0\bmod t\}$ we also use
+\begin{equation}\label{roots}
+ \sum_{D\le V,t\le Y}w(D)w(t)\rho_D(t)\ll VY.
+\end{equation}
+For odd $t$, put $\chi_D(j)=(-4D/j)$ (Kronecker symbol).
+Checking prime powers gives
+$w(t)\rho_D(t)\le(1*\chi_D*\kappa)(t)$ with $\kappa$ squarefree
+supported, multiplicative and $\kappa(\ell)=2/(\ell-1)$.
+The first convolution is nonnegative and $\sum\kappa(i)/i<\infty$.
+It suffices to bound the $w(D)$-weighted average of the unrestricted
+partial sums of $1*\chi_D$ uniformly in their length. Indeed we may
+then sum these bounds at length $Y/i$ against $\kappa(i)$.
+For each $D\le V$,
+\[
+ Y^{-1}\sum_{t\le Y}(1*\chi_D)(t)
+ =\sum_{j\le Y}\frac{\chi_D(j)}j+O(1)
+ =\sum_{j\le\min(Y,V)}\frac{\chi_D(j)}j+O(1).
+\]
+The first error is from rounding down $Y/j$. The second uses the
+nonprincipal character of period $4D$ and partial summation beyond
+$V\ge D$. Squares are harmless. For odd nonsquares expand
+$w(D)=\sum_{i\mid D}\mu^2(i)/\varphi(i)$ and sum along $D=iv$.
+The Jacobi sum costs at most $\min(V/i,j)$ by periodicity. The
+harmonic sum over $j\le V$ costs $O((V/i)\log(2i))$, summable
+against $1/\varphi(i)$. Powers of two contribute a geometric sum
+since there are at most four roots.
+
+\subsection{Summing the boxes}
+Take $c\asymp C_0=2^j$. Then $Q\asymp X/C_0$ and fixed $j,A$
+allow boundedly many $D_0$. For fixed $a,D,f$ the interval form
+of Brun--Titchmarsh \cite[Theorem~2, (1.10)]{MV} gives $O(C_0 w(aD)/(1+j))$ primes
+along $c$, with trivial counting for bounded length.
+By \eqref{mom} the boxes violating the size condition of
+Lemma~\ref{balanced} cost $O(XL^2/J^9)$. For $F\ge\max(A,D_0)$
+and $\log W<L^{1/3}$ apply that lemma, using $t\le\sqrt N$ and
+$w(aD)\ll J$. This costs $O(XL^{2-0.001}J^2)$.
+
+Each remaining $F$ has $O(Q)$ labels before testing primality.
+For $F\ge M_1=\max(A,D_0)$ this was proved in Section~\ref{sec:sieve}.
+For $F<M_1$ count one class along $D$ when $D_0\ge A$, or use
+\eqref{roots} along $a$ otherwise. Let $s=\log(M_1/F)$ below $M_1$
+and $s=\log W$ above it. For $s\le10(1+j)$ there are $O(1+j)$
+scales $F$. Cauchy and \eqref{mom} bound their combined prime cost
+for each $j,A$ by $O(X\sqrt{L/(1+j)})$.
+
+For $s>10(1+j)$ the cost per box is $O(X/s)$. Above $M_1$ sum the
+matrix sieve over $c$. Below it the following progressions have
+modulus $\asymp Xe^{-s}$ and each prime gives at most one row per
+fixed label. For $t=f$ vary $a$ if $A>D_0$, with modulus $cDf$
+and at most $\rho_D(f)$ unit classes. Use \eqref{roots} and the
+bounded mean of $w(c)$. Otherwise vary $D$ with one class modulo
+$acf$ and use the bounded means of the three weights. For $t=e$
+the case $A>D_0$ contradicts $ce\ge2a$. Vary $D$ using
+$ne+1=abD$ modulo $ab$, where $b=ce-a\asymp ce$. To average
+$w(a)w(b)$ expand $w(iv-a)$ in divisors along the longer variable
+$v$ of $c,e$, with $i$ the other variable. Since $(a,i)=1$ each
+divisor gives at most one class. The main sum uses
+$\sum 1/(d\varphi(d))<\infty$ and the rounding cost
+$O(\log(2C_0 F))$ is absorbed by the longer length.
+Brun--Titchmarsh gives the assertion in each case.
+
+Sum the near bound over $j,A$. In the far range each unit band of
+$s$ permits $O(1+s)$ choices of $j$ and boundedly many $F$ per
+$j,A$. This gives $O(XL^2)$ and hence the order assertion by dyadic
+summation. Restricting $j\le\eta L/\log2$ changes the far multiplicity
+to $O(\min(1+s,1+\eta L))$ and gives normalized upper mass
+$O(\sqrt\eta)$ at $c\le X^\eta$. Elsewhere a strip of logarithmic
+width $\xi$ around any fixed plane meets $O((\xi+1/L)L^3)$ boxes,
+since both assignments of $f$ give invertible logarithmic changes
+up to $O(1/L)$. Apply Cauchy with label weight $1/Q$ and
+\eqref{mom}, summed over $j,A$. Its normalized prime mass is
+$O(\sqrt\xi/\eta)$ in the limit. For integers the unsieved bounds
+give vanishing boundary mass on the $XL^3$ scale directly.
+
+For II, $a\le ce/2$ implies $\max(c,d,e)\gg_m X^{1/5}$.
+Vary the largest variable. Along $c,d,e$ the moduli are respectively
+$made,mab,macd-1$ and the progressions are reduced for prime rows
+with $p>m$, by \eqref{II}. The first two weights were estimated
+above. For $w(macd-1)$ expand along the longest of $a,c,d$, using
+one class per divisor and the same logarithmic rounding bound.
+Hence each dyadic box costs $O_m(X/L)$ for primes or $O_m(X)$
+for integers. This proves boundary negligibility for II as well.
+
+\section{Real and local densities}\label{sec:local}
+We first record a box calculation. Work on a fixed compact subset $\mathcal H$ of the
+interior away from the planes where $\log F/L$ equals
+$\alpha,\delta$ or $\alpha+\delta/2$. Consequently the unequal
+scales under comparison have ratios exceeding a fixed power of $X$.
+All subsequent uses on these sets allow a fixed number of further
+linear cuts by inner and outer approximation.
+Fix $J$ and take $k\le L^J$, $\Omega\subseteq V_k$. On subintervals
+of the dyadic box the count of positive integer tuples $(a,D,t,h)$
+with $th=1+a^2D$, $t\le h$ and $(a,D,t,h)\bmod k\in\Omega$ is
+\begin{equation}\label{box}
+ \frac{|\Omega|}{|V_k|\zeta(2)}\int da\,dD\,\frac{dt}{t}
+       +O_{\mathcal H,J,N_0}(Q L^{-N_0})
+\end{equation}
+for each fixed $N_0$. We give the three arguments to account also
+for moduli with repeated factors.
+
+\subsection{Two linear ranges}
+If $F\ll D_0 X^{-\epsilon}$ fix a class, then $t,a$ with $(a,t)=1$.
+The solutions $D=D_1+tr,\ h=h_1+a^2r$ select a unique $r\bmod k$
+since $t,a^2$ generate the unit ideal. In the prescribed $a$-class,
+counting coprimality gives the length divided by $k$ times
+$\sum_{i\mid t,(i,k)=1}\mu(i)/i$, up to $O(\tau(t))$.
+The $D$-interval contributes its length divided by $kt$ up to $O(1)$.
+For clarity, let $I\subset[F,2F)$ be any interval and prescribe
+$t\equiv T\bmod k$. The total rounding error from the two counts is
+$O(AF+D_0\log(2F))$, since
+$\sum_{F\le t<2F}\tau(t)\le\sum_{i\le2F}2F/i$.
+For the main term, interchange the divisor and harmonic sums to get
+\begin{align*}
+ \sum_{\substack{t\in I\\t\equiv T\bmod k}}\frac1t
+ \prod_{\ell\mid t,\,\ell\nmid k}(1-1/\ell)
+ &=\sum_{\substack{i\le 2F\\(i,k)=1}}\frac{\mu(i)}{i}
+ \sum_{\substack{t\in I\\i\mid t,\,t\equiv T\bmod k}}\frac1t\\
+ &=\frac1k\prod_{\ell\nmid k}(1-\ell^{-2})
+    \int_I\frac{dt}{t}+O\!\left(\frac{\log(2F)}F\right).
+\end{align*}
+Indeed the inner sum is over one class modulo $ik$. Its discrepancy
+from $(ik)^{-1}\int_I dt/t$ is $O(1/F)$ by partial summation,
+uniformly even when $ik$ exceeds the interval length. Extending
+the main series costs $O(1/(kF))$. Multiplication by the two
+interval lengths in $a,D$ and by $k^{-2}$ gives the desired factor
+$k^{-3}\prod_{\ell\nmid k}(1-\ell^{-2})=1/(|V_k|\zeta(2))$.
+Summing the errors over at most $k^3$ classes costs
+$O((AF+D_0+Q/F)L^{O_J(1)})$, proving \eqref{box} in this range.
+
+Suppose $D_0 X^\epsilon<F<A X^{-\epsilon}$, adjoining $2$ to $k$
+if necessary. Put $\mathcal S=\{\ell:\ell\mid k\}$ and $t=yu$,
+with $y$ supported on $\mathcal S$ and $(u,k)=1$.
+The contribution of $y>L^R$ is
+$\ll Q L^{-R/2}\prod_{\ell\mid k}(1+2/(\sqrt\ell-1))$
+by \eqref{roots}, the prime power root bound and counting along $a$.
+Choose $R$ large. Write $b=ky$ and
+$C_{\mathcal S}=\zeta(2)^{-1}\prod_{\ell\mid k}(1+1/\ell)^{-1}$.
+For fixed $D\bmod b$ and unit $u\bmod b$ classes, with $D$ varying
+over an interval of length $D_1$ and $t_- \le yu<t_+$, we claim
+\begin{equation}\label{avgroot}
+ \sum_D\sum_u\frac{\rho_D(u)}u=
+ \frac{D_1 C_{\mathcal S}}{b\varphi(b)}\log(t_+/t_-)
+ +O(D_0 L^{-N_1})
+\end{equation}
+for arbitrary fixed $N_1$.
+
+Outside $\mathcal S$ the Dirichlet series of $\rho_D$ is
+\[
+ \frac{\zeta^{(\mathcal S)}(s)L^{(\mathcal S)}(s,\chi_D)}
+      {\zeta^{(\mathcal S)}(2s)}
+ \prod_{\ell\mid D,\ \ell\notin\mathcal S}(1+\ell^{-s})^{-1},
+\]
+by prime powers, superscripts deleting the indicated primes.
+Omit $O(\sqrt{D_0}\tau(k))$ values of $D$ whose squarefree kernel is
+supported on $\mathcal S$, at cost $O(\sqrt{D_0} L^{O_{J,R}(1)})$
+by $\rho_D(u)\le\tau(u)$. Otherwise the character sums on each
+progression of step $b$ cancel over a period $4D$ because one
+odd prime outside $\mathcal S$ occurs to odd order.
+In a unit class modulo $b$, the sum of $1*\chi_D$ up to $Z$
+is $ZL^{(\mathcal S)}(1,\chi_D)/b+O(\sqrt{D_0Z}L^{O_{J,R}(1)})$.
+Split the character variable at $\sqrt{D_0Z}$, counting the other
+variable directly below the cut and using periodicity above and for
+the tail, with the trivial bound for $Z<D_0$. Convolving the other
+two factors and partially summing gives the main term in
+\eqref{avgroot} before averaging $D$, with $D_1/b$ replaced by
+\[
+ L^{(\mathcal S)}(1,\chi_D)
+       \prod_{\ell\mid D,\ \ell\notin\mathcal S}(1+1/\ell)^{-1}.
+\]
+The accumulated error is $\ll D_0\sqrt{D_0y/F}L^{O_{J,R}(1)}$,
+since the absolute half-power sum for the inverse square factor
+up to $Z$ costs $O(\log(2Z))$ and the bad primes cost at most
+$\tau(D)^2$, also for completing the main term.
+More explicitly, let $g_D$ denote the coefficients of the product
+of the factors $(1+\ell^{-s})^{-1}$ over $\ell\mid D$ outside
+$\mathcal S$. Then
+\[
+ \sum_{b_1\ge1}\frac{|g_D(b_1)|}{\sqrt{b_1}}
+ \le \prod_{\ell\mid D,\ \ell\notin\mathcal S}
+             (1-\ell^{-1/2})^{-1}\le\tau(D)^2 .
+\]
+For the tail of the completed main term use
+$\sum_{j^2 b_1>Z}j^{-2}\ll\sqrt{b_1/Z}$ at fixed $b_1$.
+For the error up to $Z$ the corresponding sum is
+$\sum_{j\le\sqrt{Z/b_1}}1/j\ll\log(2Z)$ for $b_1\le Z$.
+After partial summation the factor $\tau(D)^2$ is averaged by
+$\sum_{D\asymp D_0}\tau(D)^2\ll D_0\log^3(2D_0)$. The constant
+in the main term uses
+\[
+ \frac{1}{b}\prod_{\ell\notin\mathcal S}(1-\ell^{-2})
+      =\frac{C_{\mathcal S}}{\varphi(b)} .
+\]
+
+We now average the product of $L^{(\mathcal S)}(1,\chi_D)$ and
+$\prod_{\ell\mid D,\ \ell\notin\mathcal S}(1+1/\ell)^{-1}$
+over the prescribed $D$ progression. Truncate the character
+sum at $D_0^{3/2}$, with error $O(D_0^{-1/2}\tau(k))$ per retained
+$D$ by periodicity and inclusion-exclusion at primes of $k$.
+Restore the exceptional $D$ in this truncated average before
+summing in progressions. Their total contribution is
+$O(\sqrt{D_0}\tau(k)\log(2D_0))$ by the harmonic bound and
+the fact that the unexpanded product is at most one.
+Expand the product over $i\mid D$, $(i,k)=1$, with coefficients
+$\beta(i)=\mu(i)/\prod_{\ell\mid i}(\ell+1)$.
+For odd nonsquare $j$ coprime to $k$, the terms vanish if $(i,j)>1$.
+Otherwise, on writing $D=iv$, the Jacobi symbol in $v$ is a
+nonprincipal character modulo $j$ times a constant. Its argument
+runs through a progression with invertible step $b$ modulo $j$.
+Factoring out that step reduces to a translated interval, so
+P\'olya--Vinogradov gives $O(\sqrt j\log(2j))$.
+With the weights $|\beta(i)|/j\le1/(ij)$ the total is
+$O(D_0^{3/4}L^{O(1)})$.
+
+For $j=t_1^2$ only $(it_1,k)=(i,t_1)=1$ need be considered.
+Counting multiples of $i$ in the $D$ progression with
+$(D,t_1)=1$ gives $D_1\varphi(t_1)/(bi t_1)+O(\tau(t_1))$.
+The weighted rounding costs $O(\log(2D_0))$ in total. Completing
+$i\ll D_0$ and $t_1\le D_0^{3/4}$ in the main term costs
+$O(1+D_0^{1/4})$ by the tails of the two inverse squares.
+At each outside prime the coefficient of $D_1/b$ has factor
+\[
+ 1-\frac{1}{\ell(\ell+1)}
+       +(1-\ell^{-1})\sum_{j\ge1}\ell^{-2j}=1 .
+\]
+This proves \eqref{avgroot}.
+
+For $a,D\bmod b$ require $y\mid a^2D+1$. The residue
+$h\equiv((a^2D+1)/y)u^{-1}\bmod k$ is determined.
+Count $a$ along each root modulo $u$ and its prescribed class
+modulo $b$, with error $O(1)$ per root, giving
+$O(D_0 F L^{O_{J,R}(1)})$ overall. By \eqref{avgroot} the remaining
+factor multiplying $C_{\mathcal S}\int da\,dD\,dt/t$ is the sum
+over $y$ of the probability of the required event for uniform
+$a,D\bmod ky$ and uniform unit $u\bmod ky$. Extend $y$ to all
+supported values using $\Pr(y\mid a^2D+1)\le1/y$. Locally valuation
+zero of $y$ has mass one with $t$ uniform among units. Valuation
+$i\ge1$ has mass $(1-1/\ell)\ell^{-i}$, with $a$ a unit and $h$
+uniform by lifting $D$ along its class modulo $\ell^i$.
+The unit part of $t$ is uniform. Thus the two masses $1,1/\ell$
+give the uniform law on $V_{\ell^{v_\ell(k)}}$, including $t=0$
+modulo that power. Indeed, at $k$-exponent $a_0\ge1$ the terms of valuation
+$i\ge a_0$ together have unnormalized mass $\ell^{-a_0}$
+at $t=0\bmod\ell^{a_0}$. For $i\ge1$ the free choices
+are a unit $a$, a nonunit $t$ of the specified valuation
+and arbitrary $h$, with $D=(th-1)/a^2$ in the residue ring.
+For $i=0$ they are a unit $t$ and arbitrary $a,D$.
+The ratio of the sizes of these two sets, pooling $i\ge1$,
+is $1:\ell$. The total mass $\prod_{\ell\mid k}(1+1/\ell)$
+cancels the extra factor in $C_{\mathcal S}$.
+
+
+\subsection{The real matrix integral}
+In the third range $F>\max(A,D_0)X^\epsilon$, use the reduced
+matrices above. We also give the calculation for the extended range
+used later, where $T,S,U$ grow by fixed powers, $S/U$ or $U/S$
+is power-small, and
+\[
+ v=\alpha+\delta/2-\tau_0-(\delta-\tau_0)_+-(\alpha-\tau_0)_+>0,
+ \qquad \tau_0=\min(\theta,\lambda).
+\]
+For the discrete count we can omit empty charts. On the others
+$T\gg\rho$ for reduced forms, since otherwise $x_2=0$
+forces $x=(\pm1,0)$ by primitivity and $BT^2\asymp B/K$.
+There are still $O(US)$ pairs by counting first on the shorter side,
+with $O(1+S/U)$ choices per $u$. The extra factors in the squared
+error of \eqref{raw} are $(1+B/T^2)(1+S/U)$. Since
+$B/T^2=D_0/F$ and $S/U=A/F$, the factor $W^{-1/2}$
+there is replaced by $O(X^{-v/2})$. A selection of at most $H_0$
+classes per pair incurs at most $\sqrt{H_0}$ by \eqref{J}.
+
+First take $R$ fixed outside the cusp $M_{11}/B<1/R$,
+and use $K=1$ for the continuous calculation. Uniform estimates
+for varying $R$ are given below.
+For a product of smooth weights on
+$m'=M/B,\xi=x/T,\omega=z/S$ the unrestricted continuous main term
+of \eqref{J}, summed over $u\cdot z=1$, is
+\[
+ \frac{Q}{\zeta(2)^2}\int\Phi_0(m')\psi_0(\xi)\eta_0(\omega)
+       \delta_0(\xi^{\mathsf T}m'\omega)\,dm'\,d\xi\,d\omega .
+\]
+Indeed $I(u)=B i(u/U)$. When $S/U$ is small fix primitive $z$,
+replace the sum on the line by its integral with $O(1)$ error
+before the factor $B$, and move the normalized line by $O(1/(US))$
+to the origin. Primitive lattice summation in $z$ by gcd inversion
+gives the second $1/\zeta(2)$ with relative scale error
+$O(S/U+\log(2S)/S)$. Interchange $u,z$ in the other range.
+Now substitute $u/U=m'\xi$ in the integral.
+To see the normalization, write $v_1=u/U$ and $w_1=z/S$.
+For fixed primitive $z$ the line spacing in $v_1$ is $|z|/U$.
+The integral along that line with this reciprocal spacing equals
+\[
+ \frac{U}{S}\int i(v_1)
+     \delta_0\bigl(v_1\cdot w_1-1/(US)\bigr)\,dv_1 .
+\]
+Here $\delta_0$ denotes integration on a level set divided by
+the length of the gradient. The factor from summing in $z$
+is $S^2/\zeta(2)$, and $B(U/S)S^2=Q$. The Jacobian
+$\det m'$ in $v_1=m'\xi$ cancels the inverse determinant in
+$I(u)$. The other order gives the same result. For a restriction to
+$\Omega$, at every pair $(u,z)$ exactly $|\Omega|$ terms with
+the same coefficient $1/(k^3\zeta_k)$ occur by the residue
+bijection of Section~\ref{sec:sieve}. Thus the unrestricted
+coefficient $1/\zeta(2)$ in this step is multiplied by
+$|\Omega|/|V_k|$.
+
+Strictly reduced forms give two bases per orbit. Completing the
+square shows the shortest column is unique up to sign and the
+second is fixed by reduction. The boundary gives at least two.
+Write $b=m'_{11},y=m'_{12}/b,d'=\det m',t'=m'[\xi]$ and
+$a'=-\det(\xi,\omega)$. Replacing $\omega$ by the constraint and
+$a'$ has Jacobian $t'$. Polar coordinates for $m'^{1/2}\xi$ and the
+matrix change of variables give
+\[
+ \frac{\pi}{\sqrt{d'}}\,db\,dy\,dd'\,\frac{dt'}{t'}\,da',
+ \qquad |y|\le1/2,\quad 0<b\le\sqrt{d'/(1-y^2)} .
+\]
+Integrating $b,y$ gives $\pi\sqrt{d'}/3$. Dividing by two and
+rescaling leaves precisely $da\,dD\,dt/(t\zeta(2))$.
+In detail, $m'_{12}=by$ and $m'_{22}=d'/b+by^2$, giving
+absolute Jacobian one in the matrix coordinates.
+The radial factor from $m'^{1/2}\xi$ is
+$dt'\,d\phi/(2\sqrt{d'})$, where $\phi$ ranges over a full
+circle. The two linear forms in $\omega$ have determinant of
+absolute value $t'$. The integral in $b,y$ is
+$\sqrt{d'}\int_{-1/2}^{1/2}(1-y^2)^{-1/2}\,dy=\pi\sqrt{d'}/3$.
+Consequently the coefficient is $\pi^2/(6\zeta(2)^2)=1/\zeta(2)$,
+since $a=Aa'$, $D=D_0d'$, $t=Ft'$ and $Q=AD_0$.
+Finite classes multiply this by $|\Omega|/|V_k|$.
+
+To quantify the approximation for \eqref{box}, take $R=L^{N_0+3}$.
+The discarded dyadic cusp costs $O(Q/R)+O(QX^{-c})$ by
+\eqref{raw} for some $c>0$, and its integral costs $O(Q/R)$.
+Off it all normalized variables and reciprocal eigenvalues are
+polynomially bounded in $R$. Use smooth product partitions on mesh
+$L^{-H}$, keeping inner and outer cells. The coordinate changes
+above and their inverses on angular charts have first derivatives
+bounded by fixed powers of $R$ since $d',t',a'$ are bounded away
+from zero. Thus cells meeting any box or reduction face cost
+$O(Q R^{C} L^{-H})$ in the model, also for
+$b^2(1-y^2)=d'$. Choose $H$ large after $N_0$. To keep the supports in Theorem~\ref{th:J} fixed, subdivide the
+retained region smoothly at $M_{11}\asymp B/K$, $1\le K\ll R$
+dyadic. In each chart $PMP/B$, $P^{-1}x/T$ and $P^{-1}z/S$
+are in fixed compact sets, the form uniformly positive definite
+and the columns bounded away from zero. This follows from reduction
+and the two form values $M[x]\asymp F$, $M[z]\asymp A^2D_0/F$.
+Slightly enlarge these sets for the outer cells. Each derivative
+of fixed order of the mesh weights in these coordinates costs at
+most a fixed power of $RL^H$. Divide the weights by those bounds
+before applying Theorem~\ref{th:J} and restore the factors afterwards.
+The linear changes on the primitive lines have determinant one
+and operator norms, including the inverse norms, polynomial in $R$.
+Thus the losses from cells, derivatives, charts and classes are
+logarithmic powers, absorbed by the fixed power savings. Inner
+cells avoid the reduction walls. On the walls the reduced
+representations give an upper bound after division by two,
+which suffices because the outer boundary cells have negligible
+mass. This proves \eqref{box}.
+
+\subsection{From boxes to logarithmic volume}
+We prove Theorem~\ref{th:rat}. First work with $y\le z$ on
+$X/2<n\le X$. Use a compact polytope in the interior of each
+domain in Section~\ref{sec:labels}, separated also from the switching
+planes of the box calculation. All distances here are fixed as
+$X\to\infty$. In I the choice $t=f$ or $t=e$ is fixed on each
+piece. At fixed $a,D$ we have $dt/t=|df/f|$ in the change of
+variables, since $ef=1+a^2D$. The two choices cover disjoint
+interiors in the $\theta$ coordinate.
+
+The lengths of the free intervals for $c$ in I and $e$ in II are
+respectively
+\[
+ \frac{X}{2aD},\qquad
+ \frac{X}{2(macd-1)}=\frac{X}{2macd}(1+O(X^{-\epsilon}))
+\]
+for some $\epsilon>0$ depending on the piece. In I, $f=o(X)$ and
+$\log(ce/a)/L=1-\theta+O(1/L)$. In II, $ma^2d=o(X)$ and
+$\log(ce/a)/L=1-2\alpha-\delta+O_m(1/L)$. Thus $ce\ge2a$
+holds throughout these intervals for large $X$, and both lengths
+are $\gg X^\epsilon$ after decreasing $\epsilon$.
+
+First impose only a fixed finite set of local tests, including all
+primes dividing $mq$. Let $k$ be a common modulus divisible by $m,q$.
+For I count $c$ in its allowed residue classes, then use
+\eqref{box} with partial summation in $a,D$. For II count $e$
+in the same way and use harmonic summation for $a,c,d$. Before the
+residue tests the respective measures are
+\[
+ \frac{X}{2\zeta(2)}\frac{da}{a}\frac{dD}{D}\frac{|df|}{f},
+ \qquad
+ \frac{X}{2m}\frac{da}{a}\frac{dc}{c}\frac{dd}{d}.
+\]
+In the first measure the tests use uniform $(a,D,e,f)\in V_k$
+and independent uniform $c$. In the second they use four independent
+uniform residues. Indeed on a dyadic box the error from
+\eqref{box} after weighting is $O(XL^{-N_0})$, and the interval
+roundings for fixed $k$ are $O_k(X^{1-\epsilon})$. Each cut face
+meets $O(L^2)$ dyadic boxes of cost $O(X)$ each on these compact
+sets. Hence the changes by $O_m(1/L)$ in logarithmic coordinates
+have negligible effect. The products of logarithmic differentials
+give $L^3$ times the indicated volume elements.
+
+\paragraph{Removing the restriction to finitely many primes.}
+Take all primes up to $Y>\max(m,q,2)$ and let $X$ tend to infinity
+first. We bound the actual rows lost on imposing the remaining
+coprimalities, dropping all other tests for this bound. For I write
+$H=X/(AD_0)$ in a box. There are $O(AD_0)$ labels before counting
+$c$. For $Y<\ell\le L^3$, the proportion of $V_\ell$ with
+$\ell\mid af$ is $2/(\ell+1)$. Indeed $a=0$ and $f=0$ are disjoint,
+each giving $\ell(\ell-1)$ choices. By \eqref{box} the cost for
+this prime is therefore
+\[
+ \ll AD_0(\ell^{-1}+L^{-10})(H/\ell+1).
+\]
+For each label there are $O(L)$ primes $\ell>L^3$ dividing $af$,
+and the sum of their reciprocals is $O(L^{-2})$. They cost
+$O(HL^{-2}+L)$ per label. Thus the total per box is
+$O(X/Y)+o(X)$ uniformly on the piece.
+
+In II use the same argument for $\ell\mid(e,ad)$, with
+$H=X/(mAC_0D_0)$ for $c\asymp C_0$ and $d\asymp D_0$.
+There are $O(AC_0D_0/\ell)$ choices with $\ell\mid ad$ by counting
+multiples in the two intervals. For $\ell\mid(a,c)$ there are
+$O(AC_0/\ell^2)$ pairs, since an interval $[A,2A)$ contains at
+most $2A/\ell$ positive multiples. This last estimate also bounds
+the absolute tail of the M\"obius expansion of $(a,c)=1$ for all
+divisors $i>Y$, by summing $O(i^{-2})$. Summing over the $O(L^3)$
+boxes and then letting $Y\to\infty$ proves the required passage to
+local products. The boundary bounds of Section~\ref{sec:edge} apply
+before these restrictions, so the compact pieces may finally
+exhaust the domains up to the omitted planes.
+
+\subsection{Local matching at a prescribed residue}
+Fix $\ell$, put $s=v_\ell(m)$, $b=v_\ell(q)$,
+$N=\ell^h$ with $h\ge\max(1,s,b)$ and $R=\mathbb Z/N\mathbb Z$.
+Write $U$ for the units of $R$, $v=N/\ell$, $u=N-v$ and $t=1/\ell$.
+In I the factor $1-t^2$ from $\zeta(2)^{-1}$ cancels the same
+factor in $|V_N|=N^3(1-t^2)$. Each admissible row including $c$
+thus has weight $N^{-4}$. Imposing $\ell^s\mid D$ and replacing
+$D$ by $md$ with $d\in R$ introduces a factor $\ell^{-s}$
+outside the count, since every allowed $D$ has exactly $\ell^s$
+preimages. This accounts for $1/m$ in I. In II the real measure
+already includes $1/m$.
+
+Prescribe the full residue $n\in R$. Use $c',d',f$ for the
+variables $c,d,e$ of II. The two sets to be counted, each with
+weight $N^{-4}$ after the above extraction, are
+\begin{align*}
+ {\rm I}:\quad &ef=1+ma^2d,\qquad n+f=madc,\\
+ &c\in U\quad\text{or}\quad a,f\in U,\\
+ {\rm II}:\quad &n+f=mad'(c'f-a),\\
+ &a\in U\quad\text{or}\quad c'\in U,\\
+ &f\in U\quad\text{or}\quad m,a,d'\in U .
+\end{align*}
+The last test includes $(m,n)=1$ via $(m,f)=1$ in II.
+In I, $\ell\mid m$ already forces $f,n$ to be units.
+
+There is a bijection preserving $a,f,n$. If $f\in U$, take
+\[
+ d'=d,\quad c'=(c+a)/f,\qquad
+ c=c'f-a,\quad e=(1+ma^2d')/f
+\]
+in the two directions. When $a$ is a nonunit, $c'$ is a unit
+exactly when $c$ is. Otherwise both coprimality tests hold.
+If $f\notin U$, the equations and tests in I force $m,a,d,c\in U$.
+In this case the forward and inverse maps are
+\[
+ c'=e,\quad d'=\frac{dc}{ef-a},\qquad
+ e=c',\quad d=\frac{c'f-1}{ma^2},\quad c=\frac{d'(c'f-a)}{d}.
+\]
+Indeed $c'f-a$ and $c'f-1$ are units, and II requires $m,a,d'$
+to be units. The formulas are inverse by the quadratic equation
+and both give $madc=mad'(c'f-a)$.
+
+For clarity, count the first set directly. When $mad$ is a
+nonunit, $f=madc-n$ has to be a unit by the quadratic equation,
+so $n$ must be a unit. Conversely for such $n$, choosing $a,d,c$
+with $a$ or $c$ a unit determines $f,e$ uniquely in this range.
+When $mad$ and $f$ are units, choose $a,d,f$ freely among units
+and solve for $c,e$. In the remaining case $f$ is a nonunit.
+Choose $a\in U$, $e\in R$ and $f\notin U$. For $m,n\in U$,
+$d=(ef-1)/(ma^2)$ and $c=(n+f)/(mad)$ are then units.
+These disjoint counts are
+\[
+\begin{array}{lll}
+ \text{range}&\text{required units}&\text{number}\\ \hline
+ a\notin U & n & vNu\\
+ a\in U,\ md\notin U & n & uNv\ (m\in U),\quad uN^2\ (m\notin U)\\
+ mad,f\in U & m & u^3\\
+ f\notin U & m,n & uNv .
+\end{array}
+\]
+An unmet requirement gives zero. Dividing by $N^3$ gives the
+density relative to uniform $n$ in either type,
+\[
+\begin{array}{c|cc}
+ & n\in U & n\notin U\\ \hline
+ m\in U &1-t^3 &(1-t)^3\\
+ m\notin U &1-t^2 &0 .
+\end{array}
+\]
+In fact $u^3+3uNv=N^3-v^3$ and $vNu+uN^2=N(N^2-v^2)$.
+When $b>0$, all $N/\ell^b$ lifts of $r$ have the same unit status,
+giving the factor $\ell^{-b}$. When $b=0$, average with weights
+$1-t,t$. Using $(m,q,r)=1$ and the Chinese remainder theorem
+gives, after extracting $1/(mq)$,
+\begin{equation}\label{eq:local}
+ \mathcal C=\prod_\ell C_\ell,\qquad
+ C_\ell=\begin{cases}
+ (1-t)^2(1+2t)&\ell\nmid mq,\\
+ (1-t)(1-t^2)&\ell\mid m,\ \ell\nmid q,\\
+ 1-t^2&\ell\mid(m,q),\\
+ 1-t^3&\ell\mid q,\ \ell\nmid mr,\\
+ (1-t)^3&\ell\mid(q,r),\ \ell\nmid m .
+ \end{cases}
+\end{equation}
+All factors are positive and the generic one is $1-3t^2+2t^3$.
+For a finite cutoff $Y$ the unused tail in I is
+$\prod_{\ell>Y}(1-\ell^{-2})$, which tends to one.
+
+Without reduction, take $q=1$. Type I is unchanged. In II drop
+$(m,f)=1$. At every prime a unit $f$ contributes
+$(1-t)(1-t^2)$, whereas a nonunit $f$ requires $a,d'$ to be
+units and contributes $t(1-t)^2$. Thus II has the generic factor
+even at $\ell\mid m$. At those primes the quotient of the two
+factors is $(\ell+1)/(\ell+2)$.
+
+Finally the first volume is $1/2-(1/4)/3=5/12$ by subtracting
+the integral of $1-2\alpha-\delta$ on $2\alpha+\delta\le1$
+in the positive quadrant. The second integrates
+$1-\alpha-\delta$ on the same triangle of area $1/4$ and
+centroid $(1/6,1/3)$, giving $1/8$. Doubling for order costs an
+$O_m(X)$ correction for ties. The dyadic main terms sum with
+weights $2^{-j-1}$ for upper endpoints $X/2^j$, since for fixed
+$j$ the logarithmic ratio tends to one and the full interval
+counts are $O_m((X/2^j)\log^3(2X/2^j))$ for $2^j\le X$.
+This proves Theorem~\ref{th:rat}, including $10/3$ for the reduced
+ratio and $(10/3)(3/4)=5/2$ for the unrestricted ratio at $m=4$.
+
+\section{Seven progressions for primes}\label{sec:seven}
+For $m=4$ the congruences below occur in the four Type I and three
+Type II families of \cite[Proposition~1.9]{ET}, which also records
+their earlier sources. The Type I rows follow that order. In row
+three, $n\equiv4cdt\bmod f$ and $4dt^2\equiv-1\bmod f$ give
+$n^2\equiv-4c^2d\bmod f$. The substitution is reversible since
+$(4cd,f)=1$. The Type II rows occur in reverse order, with
+$f=4acd-1$ in the middle row. Here we need the multiplicities of
+the labels, the local weights and the regions on which each
+progression gives a useful estimate.
+
+Fix a unit $r\bmod q$ and put
+\[
+ K_m=\frac{1}{m\varphi(q)\zeta(3)}
+        \prod_{\ell\mid m}\frac{1-\ell^{-2}}{1-\ell^{-3}}.
+\]
+Give each oriented row at $p\equiv r\bmod q$ in the dyadic interval
+mass $2/(K_m XL^2)$. In this section a piece is a fixed compact polytope in the
+interior of the corresponding logarithmic domain. We use a line
+only where its last entry $s$ is strictly positive throughout the
+piece. We cut the three measured label exponents by the affine
+image of the piece as specified in Section~\ref{sec:marklines},
+using $md$ in I and $d$ in II. The root in (iii) is counted
+separately. The same substitutions work for each fixed $m$. For fixed labels, $n$ runs
+over one unit class modulo $M$. The penultimate column imposes
+$(v,G)=1$, with a dash meaning $G=1$.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+Type and labels & $M$ & Class or congruence & $(v,G)$ & $s$\\
+\midrule
+I $\,a,d,f$ & $mad$ & $-f$ & $c,a$ & $\gamma$\\
+I $\,a,c,f$ & $macf$ & $-f\ (mac),\ an\equiv-c\ (f)$ & -- & $\delta-\theta$\\
+I $\,c,d,f,t$ & $mcdf$ & $-f+mcdt$ & $a,c$ & $\alpha-\theta$\\
+I $\,a,c,e$ & $mab$ & $ne\equiv-1$ & -- & $\theta-2\alpha$\\
+II $\,a,d,e$ & $made$ & $-ma^2d-e$ & $c,a$ & $\gamma$\\
+II $\,a,c,d$ & $macd-1$ & $-ma^2d$ & -- & $\lambda$\\
+II $\,a,c,e$ & $mab$ & $-e$ & -- & $\delta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In order, require (i) $f\mid ma^2d+1$, (ii) $a,c,f$ pairwise
+coprime and $(m,f)=1$, (iii) $(f,mcd)=1$ and a root
+$t\bmod f$ of $mdt^2+1$, (iv) $(a,ce)=(m,e)=1$,
+(v) $(mad,e)=1$, (vi) $(a,c)=1$, and (vii) the conditions of (iv).
+For $(m,n)=1$ these follow from \eqref{I}--\eqref{II}. In (v)
+and (vii) use $(m,e)=(m,n)=1$, since $n=mabd-e$. This holds
+for primes $n>m$ and for the rough sample below once $z>m$.
+Conversely the
+missing variables in I are $(n+f)/(mad),(n+f)/(mac),(n+f)/(mcd)$
+and $(ne+1)/(mab)$ respectively. In II they are
+$(n+ma^2d+e)/(made),(n+ma^2d)/(macd-1),(n+e)/(mab)$.
+Thus integrality and positivity hold and the size inequality has
+power slack in the interior. Each logarithmic change has absolute
+determinant one, excluding the discrete root. Shifts of $O_m(1/L)$
+in faces can be handled by fixed inner and outer pieces.
+For general reduced $n$ the only possible extra rows have $(c,f)>1$
+in (i),(iv) or $(e,ad)>1$ in (vi),(vii). A prime dividing this gcd
+divides both $n$ and respectively $f,c,ad,e$, all fixed below
+$X^{1-\epsilon}$ on the piece. Hence prime rows are exact.
+
+For $h\mid G$ the extra condition $h\mid v$ gives a single unit
+class modulo $Mh$, since $G\mid M$ and $v$ advances by one or by
+$f$ coprime to $G$. Let $\chi_h$ indicate compatibility with
+$r\bmod q$, $k_h=[Mh,q]$ and set
+\[
+ W_0=\sum_{h\mid G}\mu(h)\chi_h/\varphi(k_h).
+\]
+It is the proportion of admissible unit classes modulo
+$[M\operatorname{rad}(G),q]$, so $0\le W_0\le1/\varphi(M)$.
+
+\begin{lemma}\label{cal}
+For each such piece $\mathcal H$ and each eligible line,
+$\sum_{\rm labels}W_0=(K_m\operatorname{vol}(\mathcal H)+o(1))L^3$.
+\end{lemma}
+\begin{proof}
+Let $m_0(M)$ count labels before the extra gcd test, and let $b(k)$
+count labels and divisors $h$ with $k_h=k$, ignoring compatibility. We have
+\begin{equation}\label{mult}
+ \sum_k b(k)^2/k\ll L^{C},\qquad
+ \sum_{\rm labels}\tau(M)^j/M\ll_j L^{C_j}.
+\end{equation}
+We establish the stronger input, for every fixed integer $j\ge0$,
+\begin{equation}\label{multbase}
+ \sum_{M\le X}\frac{m_0(M)^2\tau(M)^j}{M}\ll_j L^{C_j}.
+\end{equation}
+Here and below the fixed data $m,q$ and the piece are implicit.
+For $macf,made$, the first two factors after $m$ determine the last,
+so $m_0(M)\le\tau(M)^2$. For $mcdf$ the extra root costs at most
+$4\cdot2^{\omega(f)}\le4\tau(M)$ by prime powers. For $macd-1$ use
+$m_0(M)\le\tau(M+1)^2$, separate the two divisor powers by Cauchy
+and use $1/M\le2/(M+1)$. These estimates suffice by the ordinary
+harmonic divisor moments.
+
+For $M=mab$ each pair $a,b$ allows at most $\tau(a+b)$ choices
+of $c,e$. Cauchy over the factorizations contributes at most one
+more factor $\tau(M)$ after squaring. On each dyadic $a,b$ box
+separate $\tau(mab)^{j+1}$ and $\tau(a+b)^2$ by Cauchy.
+The ordinary moment bound for the latter applies along the longer
+side by extension to an initial interval of comparable length.
+For $M=mad$ the same argument uses $\tau(ma^2d+1)$ in place of
+$\tau(a+b)$. To bound its fourth moment on $a\asymp A,d\asymp D_1$,
+use the packet argument of \eqref{pack} with threshold
+$(AD_1)^{1/8}$. For a packet divisor $r$ there is at most one
+class of $d$ for fixed $a$, or at most $4\cdot2^{\omega(r)}$
+classes of $a$ for fixed $d$, by prime powers. Counting on the
+longer side costs $O(AD_1\,2^{\omega(r)}/r)$. The resulting divisor
+moment costs a logarithmic power. The factor $1/M$ cancels the box
+area in both arguments, and there are $O(L^2)$ boxes.
+
+Since $M\mid k$ and $Mh\mid k$, at most $\tau(k)$ choices of
+$h$ occur per label. For any fixed integer $a_0\ge0$ we have
+\begin{equation}\label{convbound}
+ \sum_{k\le X}\frac{\tau(k)^{a_0}}{k}
+       \left(\sum_{M\mid k}m_0(M)\right)^2
+ \le \left(\sum_{M\le X}\frac{m_0(M)^2\tau(M)^{a_0+1}}M\right)
+     \left(\sum_{l\le X}\frac{\tau(l)^{a_0+1}}l\right).
+\end{equation}
+Indeed apply Cauchy, write $k=Ml$ and use submultiplicativity.
+This suffices for $a_0=2$, since $k_h\le qM^2$ and if necessary
+the upper limit in \eqref{convbound} can be increased to $qX^2$.
+The second estimate in \eqref{mult} follows from
+\eqref{multbase} by $m_0\le m_0^2$.
+
+Put $V(z)=\prod_{\ell\le z}(1-1/\ell)$. Count rows with
+no prime factor of $n$ up to $z=L^R$, taking $R$
+larger than the fixed moment exponents in \eqref{mult}. On a reduced
+class modulo $k$ of length in steps $\gg X^\epsilon$, the count is
+\[
+ \frac{X}{2k} V(z)\prod_{\ell\mid k,\ \ell\le z}(1-1/\ell)^{-1}
+       +O_A(X/(kL^A)).
+\]
+Indeed bracket inclusion-exclusion at adjacent orders near
+$\log L$. The discarded main terms cost at most the exponential
+series tail with argument $\sum_{\ell\le z}1/\ell=O_R(\log\log L)$,
+and all rounding errors cost $z^{O(\log L)}=X^{o(1)}$.
+The product may be extended to all $\ell\mid k$ at relative cost
+$O(L/z)$. In each of the seven lines truncate $h$ at $L^H$ using
+\eqref{mult} and the bounds $O(X/(Mh)+1)$ for actual counts and
+$O(Xw(M)/(Mh))$ in the model. The extra gcd failures cost
+$O(L(X/(Mz)+1))$ per label by the fixed quantities above.
+Here are the error bounds in more detail. For $h>L^H$ the
+total cost per label in the two truncations is
+\[
+ \ll \tau(M)\left(\frac{Xw(M)}{ML^H}+1\right)
+\]
+since $G\mid M$. For an extra gcd failure an offending prime is
+greater than $z$ and divides one of the indicated fixed integers.
+It does not divide $M$, since $n$ is in a unit class. Each such
+prime selects at most one class in the progression variable.
+As $M<X^{1-\epsilon}$ on the piece, one can absorb the unit
+roundings using $1\le X^{-\epsilon}X/M$. Thus \eqref{mult} allows
+us to take $H,R$ and then the accuracy exponent $A$ sufficiently
+large. We count genuine rows with $n\equiv r\bmod q$ and the
+specified label cut. The row count is
+\[
+ \frac{X}{2} V(z)\left(\sum W_0+o(L^3)\right).
+\]
+
+We can now use the long $c$ in I and the long $e$ in II, that
+is, lines (i) and (vi). We justify this change of cut before
+computing the constant. On genuine rows the inverse affine positions
+from the two sets of labels differ by $O_m(1/L)$ on the fixed
+interior region. Thus their symmetric difference is confined to
+strips about finitely many faces. We also need to remove strips
+about the switching planes in Section~\ref{sec:local}.
+
+For the long lines a strip of fixed width $\xi$ in a slightly
+larger compact interior region satisfies
+\[
+ \sum_{\rm strip}\frac{1}{M}\ll \xi L^3+o(L^3),\qquad
+ \sum_{\rm region}\frac{w(M)^2}{M}\ll L^3 .
+\]
+For I, in the first estimate use the unsieved $O(Q)$ count per
+box from Section~\ref{sec:edge}, with $M\asymp Q$. The short edge
+omitted from this count costs $O(L^{3-0.001})$ after summing
+Lemma~\ref{balanced} over $O(L^2)$ pairs of dyadic scales. All
+scales here are separated from the domain boundary. In particular
+$\log A,\log D_0\gg L$. The second estimate follows from
+\eqref{mom} on those same pairs of scales. For II, $M\asymp acd$
+gives the first estimate by the logarithmic grid. Expand
+$w(macd-1)^2$ as for \eqref{mom} and count on the longest side.
+A squarefree divisor $i$ contributes at most one class there, with
+coefficient at most $C^{\omega(i)}/i$. The mean is bounded since
+$\sum_i C^{\omega(i)}/i^2<\infty$ and the rounding loss is a
+logarithmic power divided by a length exceeding a power of $X$.
+
+Apply the rough count just proved to these long-line strips.
+Since $W_0\le w(M)/M$, Cauchy bounds their total after division
+by $XV(z)L^3$ by $O(\sqrt{\xi})+o(1)$. For each fixed $\xi$
+the strips cover the displaced faces once $X$ is large. Taking
+$X$ to infinity first and then shrinking $\xi$ justifies the switch
+and permits evaluation away from the exceptional planes.
+For (i) one must impose $(c,a)=1$. For (vi) retain $(a,c)=1$.
+In each case the model sum can be evaluated using \eqref{box} or
+harmonic summation. Explicitly expand the factor $w(M)$ in $1/\varphi$
+over squarefree divisors of $M$, keeping the bounded correction
+$w(k_h)/w(M)$ at primes dividing $q$ and the factor $M/k_h$.
+For fixed $h$ this correction and compatibility are periodic modulo
+a divisor of a fixed multiple of $qh$ in the labels: in (i)
+$h\mid c$ makes $n\equiv-f\bmod Mh$, and in (vi) $h=1$.
+Truncate the new divisor at a sufficiently large power of $L$
+by \eqref{mult} and $1/\varphi(i)\ll i^{-1/2}$.
+Expand $(a,c)=1$ in (vi) as before. All retained tests now have
+polylogarithmic moduli. The absolute local tails converge since
+$\Pr(\ell\mid M)=O(1/\ell)$ in these two models and the gcd exclusions
+have probability $O(\ell^{-2})$. Equivalently, at every fixed prime
+the unit-class model conditions uniform $n$ to be a unit, dividing
+by $1-1/\ell$. This follows by averaging the free variable in its
+progression modulo arbitrarily high powers. From \eqref{eq:local}
+the resulting factors are $1-\ell^{-3}$ off $m$ and $1-\ell^{-2}$
+on $m$, with the prescribed unit class contributing $1/\varphi(q)$.
+More explicitly, for $b=v_\ell(q)$ the unit test inserts the
+factor $\mathbf1_{\ell\nmid n}\mathbf1_{n\equiv r\bmod\ell^b}/(1-1/\ell)$
+in the local calculation. If $b=0$ the second indicator is one.
+Averaging the unit column of the density table over these residues
+gives $(1-\ell^{-3})/\varphi(\ell^b)$ off $m$ and
+$(1-\ell^{-2})/\varphi(\ell^b)$ on $m$, including the entire
+progression factor. The real factors give
+$L^3\operatorname{vol}(\mathcal H)/m$.
+Comparing counts proves the lemma.
+\end{proof}
+
+\subsection{Distribution and an unconditional majorant}
+Write $\mathrm{LD}(u)$ for the assertion, for every $\epsilon,A>0$,
+\[
+ \sum_{k\le X^{u-\epsilon}}\Delta(k)\ll_{\epsilon,A} XL^{-A}.
+\]
+Here the discrepancy is
+\[
+ \Delta(k)=\max_{(j,k)=1}\left|
+ \#\{X/2<p\le X:p\equiv j\bmod k\}
+ -\frac1{\varphi(k)}\int_{X/2}^X\frac{dt}{\log t}\right|.
+\]
+Bombieri--Vinogradov gives $\mathrm{LD}(1/2)$. For $0<\epsilon<1/2$,
+apply \cite[(A.13)--(A.14)]{ET} at $X$ and $X/2$ with exponent
+$1/2-\epsilon/2$. For large $X$ both modulus ranges include
+$k\le X^{1/2-\epsilon}$. The triangle inequality bounds the maximum
+of the interval error by the sum of the two endpoint maxima.
+Let $s_j$ be the maximum in the last column for type $j$.
+On $s_j>1-u$ the normalized measure tends to volume under
+$\mathrm{LD}(u)$. Indeed, on compact pieces use the maximizing line,
+truncate $h$ as above so that $k_h\le X^{u-\epsilon}$ for some
+fixed $\epsilon>0$. On this modulus range the total error is bounded by
+\[
+ \left(\sum b(k)^2/k\right)^{1/2}\left(\sum k\Delta(k)^2\right)^{1/2}
+ \ll_A XL^{-A}
+\]
+using $\Delta(k)\ll X/k$ and distribution with a sufficiently large
+exponent. Lemma~\ref{cal} gives the normalization.
+
+On compact interior pieces $2/s_j$ is an unconditional upper
+density. We use this estimate locally. The short edge is controlled
+separately by Section~\ref{sec:edge}. To avoid applying
+one-sided inequalities to signed terms, impose only the gcd exclusions
+at primes up to $Y=L/(\log L)^2$. Count the admissible unit classes
+modulo $[M\prod_{\ell\mid G,\ell\le Y}\ell,q]=M X^{o(1)}$.
+Their normalized weight is $(1+o(1))W_0$, including when it vanishes.
+Indeed each omitted prime divides $M$ and its exclusion retains
+$1-1/\ell$ of the lifts. The sum of their reciprocals is uniformly
+$o(1)$ by Mertens up to $L(\log L)^2$ and the $O(L)$ prime divisors
+above. On each compact piece, $s_j$ stays positive and hence
+$k<X/2$ for large $X$. Taking interval length $X/2$ in
+\cite[Theorem~2, (1.10)]{MV} bounds the count in each unit class by
+$X/(\varphi(k)\log(X/(2k)))$. Now refine the pieces.
+The boundary estimates in Section~\ref{sec:edge} justify all cuts.
+
+For II, $\alpha\le\gamma+\lambda$ implies $1\le 5s_{\rm II}$ with
+equality only at $(\alpha,\gamma,\delta,\lambda)=(2,1,1,1)/5$.
+Thus $\mathrm{LD}(4/5)$ suffices for full Type II density. Type I
+has $\gamma>0$ in the interior, so under $\mathrm{LD}(1)$ both ordered
+sums over primes up to $X$ in the given class are asymptotic to
+$2v_jK_m XL^2$. This gives the conditional ratio $10/3$ and, for
+the full $f$ with $m=4$, coefficient $39/(56\zeta(3))$.
+
+\section{An integrable bound and its evaluation}\label{sec:last}
+On $s_j>1/2$ use density one. On the remainder use
+\begin{equation}\label{dens}
+ B_{\rm I}=\frac{2}{\max(s_{\rm I},(v+\gamma)/4)},\qquad
+ B_{\rm II}=2/s_{\rm II},
+\end{equation}
+where $v$ is defined in Section~\ref{sec:local}. In the following
+integrals $B_j$ denotes the piecewise function including the first
+region. It remains to justify the improvement where
+$v+\gamma>4s_{\rm I}$. Here $v>3\gamma$ and
+\[
+ v=\min(\alpha+\delta/2-\tau_0,\alpha-\delta/2,\delta/2,\tau_0-\delta/2).
+\]
+Take a sufficiently small compact polytope $\mathcal H$ inside the
+region with fixed choices of linear pieces, excluding the switching
+planes, and write $v_0=\min_{\mathcal H}v$, $\gamma_0=\min_{\mathcal H}\gamma$.
+Take $v_0>3\max_{\mathcal H}\gamma$.
+
+Fix $P_0>\max(m,q,2)$, let $k_0$ be the lcm of $m,q$ and all primes
+up to $P_0$. At fixed $c$ let $A(c)$ be the fraction of $V_{k_0}$
+satisfying $m\mid D$, $n\equiv r\bmod q$, and at those small primes
+$\ell\nmid n$, $\ell\nmid(c,af)$. By the calculation of
+\eqref{eq:local}, averaging over $c\bmod k_0$ gives
+\begin{align*}
+ \frac{\operatorname{avg} A}{\zeta(2)}
+ &=\frac{V(P_0)}{m\varphi(q)}
+  \prod_{\ell\mid m}(1-\ell^{-2})
+  \prod_{\substack{\ell\le P_0\\\ell\nmid m}}(1-\ell^{-3})
+  \prod_{\ell>P_0}(1-\ell^{-2})\\
+ &=(1+O(P_0^{-1}))K_m V(P_0).
+\end{align*}
+Relax gcd restrictions at larger primes. First remove the cusp
+$K\gg R$ by the sieve of Section~\ref{sec:sieve} with $Z=X^\epsilon$
+for small fixed $\epsilon$. The extended estimate from
+Section~\ref{sec:local} costs at most
+$O_{\mathcal H}(QC_0/(RL)+QC_0 X^{-b})$ there, with $b>0$,
+since $12\epsilon<v_0/2$ and $2\epsilon<\min\delta/4$ suffice.
+
+Off the cusp use fixed smooth product weights, now including $c/C_0$,
+and take $Z=X^{(v_0+\gamma_0)/8-\epsilon}$. For $k=[i,j]\le Z^2$
+we have $l=k_0 k\le\sqrt B$ since $v\le\delta/2$ and $3\gamma_0<v_0$.
+The main term at each $c$ has multiplier $A(c)/G_c$ by CRT and
+\eqref{sel}. This is bounded by
+$(1+O(1/P_0)+o(1))A(c)/(V(P_0)\log Z)$.
+Average the periodic $A(c)$ in the continuous integral.
+
+For the error keep the $c$-sum inside the class weights. For fixed
+$u,z,i,j$ there are $O_{k_0}(k^2)$ forbidden classes per $c$ by
+\eqref{gc}. In each such class $(aD,k)=1$ since $f$ would otherwise
+be a unit at a common prime. Thus a class occurs for $O(1+C_0/k)$
+values of $c$. The squared sum of the combined weights is at most
+$O_{k_0}(k^2 C_0(1+C_0/k))$, using $|\lambda_i|\le1$ even when the
+coefficients vary with $c$. Cauchy and \eqref{J} therefore bound
+the total error divided by $QC_0$ by
+\[
+ \ll L^{C}X^{-v_0/2}\left(Z^3+Z^4 X^{-\gamma_0/2}\right)\ll X^{-b'}
+\]
+for some $b'>0$. The first term uses $3\gamma_0<v_0$.
+
+The change from $n$ to $aDc$ at both endpoints costs a vanishing
+relative margin since $\theta<1$ with slack. The product partition
+argument for the real matrix integral applies also to these two
+faces and the $c$-interval. The $O(L^2)$ boxes at logarithmic faces
+have negligible mass by Section~\ref{sec:edge}. Integrate $c$ over
+length $X/(2aD)$, then $da\,dD\,dt/(aDt)$ gives $L^3$ times logarithmic
+volume. Let $X$ tend to infinity, then shrink the real mesh and
+endpoint margins, send $R,P_0$ to infinity, let $\epsilon$ decrease
+to zero and refine $\mathcal H$. This proves \eqref{dens} as an
+upper bound on the limsup of the mass of every fixed polytope.
+
+\subsection{Evaluation}
+With $A_j=\int_{\mathcal D_j} B_j$, direct subdivision gives
+\begin{align*}
+ A_{\rm I}={}&\tfrac{713}{192}+\tfrac{4211}{108}\log 2
+ -\tfrac{13}4\log 3+\tfrac{10}9\log 5+\tfrac{70}9\log 7\\
+ &-\tfrac{208}{27}\log13-\tfrac{221}{36}\log17-\tfrac{133}{108}\log19,\\
+ A_{\rm II}={}&\tfrac{341}{192}+\tfrac94\log2-\tfrac92\log3+\tfrac54\log5 .
+\end{align*}
+The accompanying programs \texttt{integrate.py}
+and \texttt{layers.py} implement two evaluations. In the first, cut
+at $s_j=1/2$, at all changes of maximizing line, at the two choices
+of $\tau_0$, at its comparisons with $\alpha,\delta$, and at
+$4s_{\rm I}=v+\gamma$. Intersect triples of bounding planes, keep
+feasible vertices and cone the triangulated opposite faces to one
+vertex. For a tetrahedron of determinant $J$ with linear denominator
+values $x_0,\ldots,x_3$, the integral of $2/w$ is
+$2J[x_0,x_1,x_2,x_3](x^2\log x/2)$. This follows by successive
+integration of the third derivative $1/x$ on the standard simplex.
+Use derivatives divided by factorials at repeated nodes. The third
+smallest value is positive in every nondegenerate cell, so adding a
+positive constant and decreasing it to zero gives a finite limit
+even with two zero nodes. The second calculation integrates
+$(2/r)\,dP(r)$ up to $1/2$, where $P$ is the volume with denominator
+at most $r$ on the remaining region. It uses polynomial slices
+between vertex heights, keeping a common lower cutoff before subtraction.
+
+The resulting enclosures are
+\begin{align*}
+ 3.314080944144&<A_{\rm I}<3.314080944145,\\
+ 0.403664914462&<A_{\rm II}<0.403664914463 .
+\end{align*} The first program encloses
+logarithms by reducing to $1\le y\le2$ and taking 60 terms of the
+odd series in $(y-1)/(y+1)$ with a geometric tail. For
+$3\zeta(3)/4$ Euler transformation of the alternating series after
+100 terms has tail bounded by $2^{-100}$ by the integral
+$1/(k+1)^3=\frac12\int_0^1 t^k\log^2 t\,dt$.
+Dyadic summation, with the remaining intervals bounded by the
+order estimates, and restoration of both orders give $2K_m A_j$
+as an upper coefficient. Finally $K_4=3/(14\zeta(3))$ for $q=1$.
+Multiplying by three gives
+$9(A_{\rm I}+A_{\rm II})/(7\zeta(3))<3.976484$.
+
+For a separate arithmetic check, put $z=(r-1)/(r+1)$ for each of
+the seven log arguments $r$. Thus $0\le z\le9/10$. Truncate
+$2\sum_{k\ge0}z^{2k+1}/(2k+1)$ after 128 terms. Any remaining
+tail lies between zero and $10z^{256}$, since
+$2z/(1-z^2)<10$. Apply the upper or lower endpoint according to
+the sign after collecting the coefficients of each logarithm.
+For a lower bound on $\zeta(3)$ use the first 2048 terms, rounding
+each down to a multiple of $10^{-12}$. The resulting bounds are
+\[
+ A_{\rm I}+A_{\rm II}\le\frac{13383885091609}{3600000000000},
+ \qquad \zeta(3)\ge\frac{12020567}{10000000}.
+\]
+They imply a bound of $3.9764839$ for the quotient, leaving a fixed
+positive gap to the stated decimal. This completes
+Theorem~\ref{th:order}. The existence of a limiting coefficient without
+a distribution hypothesis remains open in this argument.
+
+\section{Prime factors of the parameters}\label{sec:marks}
+For a general multivariate Erd\H{o}s--Kac theorem with weights and
+local densities, see El-Baz, Loughran and Sofos
+\cite[Theorems~2.1 and~2.5]{ELS}. Here we derive the local estimates
+for the solution rows and keep track of their real positions.
+The prime sample requires a separate argument near the boundary.
+
+Fix $m=4$ and count each solution with $y\le z$ once. Thus a denominator
+with several solutions occurs several times in the sample. Use the
+coordinates of Section~\ref{sec:labels}, putting $f=4acd-1$ in Type II.
+Write $\omega(v)$ for the number of distinct prime factors of $v$ and set
+\[
+ J=\log L,\qquad Z_v=\frac{\omega(v)-J}{\sqrt J},\qquad
+ Z=(Z_a,Z_b,Z_c,Z_d,Z_e,Z_f).
+\]
+Let $\Gamma_k$ denote standard Gaussian probability measure on
+$\mathbb R^k$. The real position of a row is its triple of logarithmic
+coordinates in $\mathcal D_j$, up to the endpoint errors described above.
+Recall the maximum $s_j$ of the exponents in Section~\ref{sec:seven}.
+
+\begin{theorem}\label{th:marks}
+For each type separately, sample uniformly among the indicated rows
+with $X/2<n\le X$.
+\begin{enumerate}
+\item For odd integer $n$, the limiting law of $(Z,Z_n)$ is $\Gamma_7$,
+independent of the real position, which is uniform on $\mathcal D_j$.
+\item For prime $n$, on the part $s_j>1/2$ the limiting law of $Z$
+is $\Gamma_6$, independent of the real position, which is uniform
+on this part.
+\item For prime $n$ on the whole domain the laws of $Z$ are tight.
+There are absolute constants $0<c_*<C_*$ such that every subsequential
+weak limit $\mu$ satisfies
+\begin{equation}\label{marks:sandwich}
+ c_*\Gamma_6(E)\le\mu(E)\le C_*\Gamma_6(E)
+ \qquad(E\subset\mathbb R^6\ \text{Borel}).
+\end{equation}
+\end{enumerate}
+The same conclusions hold for $n\le X$.
+\end{theorem}
+
+The lower bound in \eqref{marks:sandwich} comes from the region of
+part 2. To obtain the upper bound we use two different ways of holding
+some parameters fixed. Their losses are large on different faces of
+the domain. This gives an integrable bound without deciding uniqueness
+of the limiting law on the whole prime sample.
+
+\subsection{A power range for the local calculation}
+
+We record the dependence on the separation of scales in \eqref{box}.
+Throughout, dyadic scales are at most $X^6$. Put $P_1=X^\eta$ with
+$0<\eta<1/4$ fixed.
+
+\begin{lemma}\label{lem:markpower}
+Suppose $A,D_0,F\ge P_1$ and $A\sqrt{D_0}/F\ge P_1$.
+Assume in addition that the scales lie in one of the following ranges.
+\begin{align*}
+ &\mathrm{(i)}\quad F\le D_0/P_1,\qquad
+  \mathrm{(ii)}\quad D_0P_1\le F\le A/P_1,\\
+ &\mathrm{(iii)}\quad F\ge P_1\max(A,D_0).
+\end{align*}
+For some absolute $b_0>0$, \eqref{box} holds with error
+$O_\eta(QP_1^{-b_0})$ for $k\le P_1^{b_0}$ and every subset of $V_k$.
+\end{lemma}
+
+\begin{proof}
+The common separation condition makes $t$ the smaller factor
+throughout each box. Indeed, once $P_1\ge2$,
+$t<2F\le A\sqrt{D_0}\le a\sqrt D$ gives $t<h$.
+The first range alone could allow $A=P_1,D_0=P_1^8,F=P_1^6$.
+For dyadic $P_1\ge4$ this gives $1+a^2D<1+8P_1^{10}<t^2$
+everywhere, so there would be no smaller-factor rows.
+We track the losses in Section~\ref{sec:local}. All $o(1)$ in exponents
+here are for fixed $\eta$. In the first range the per-class error
+divided by $Q$ is $O(P_1^{-1}L^C)$, by the two interval roundings
+and harmonic summation there. There are at most $k^3$ classes.
+
+In the second range adjoin 2 to $k$ if necessary and cut the part $y$
+supported on primes of $k$ at $Y=P_1^\sigma$, $0<\sigma<1/4$.
+Before any subdivision into classes the tails in the count and in
+the main term cost $O(QY^{-1/2}P_1^{o(1)})$. Indeed the product
+$\prod_{\ell\mid k}(1+2/(\sqrt\ell-1))$ is $P_1^{o(1)}$ for $k\le 2P_1$.
+For $b=ky$ the error in \eqref{avgroot} is bounded by
+\[
+ D_0 b^C P_1^{o(1)}
+ \left(D_0^{-1/4}+\sqrt{D_0y/F}\right).
+\]
+To see the uniformity, the exceptional kernels cost
+$O(\sqrt{D_0}\tau(2k)L)$, the period in steps of the progression
+is still $4D$, and deleting primes of $k$ costs at most $\tau(k)$
+in the character truncation. The two convolutions cost at most
+$O(L\tau(2D)^2)$ in the half-power sum. The nonsquare character
+estimate is uniform under the invertible change of variable of step
+$b$, and square terms require only interval rounding. These are
+$P_1^{o(1)}$ losses apart from fixed powers of $b$. Summing over
+the at most $b^3$ triples of classes and over $y\le Y$, including
+the rounding along $a$ of relative size at most
+$(kY)^C(F/A)P_1^{o(1)}$, gives total relative error off the tail
+$\ll(kY)^C P_1^{-1/4+o(1)}$.
+
+In the last range $B\ge P_1^{1/2}$, $T\ge\sqrt B$ and
+$S/T,U/S\ge P_1$. Cut the cusp at $R=P_1^\sigma$. By \eqref{raw}
+the discarded part, divided by $Q$, costs
+$\ll R^{-1}+R^{-1/2}P_1^{-1/2}L^C$. Off the cusp take a product
+partition of mesh $R^{-C_1}$ with $C_1$ a sufficiently large absolute
+constant. The boundary integral is $O(Q/R)$ by the coordinate change
+in Section~\ref{sec:local}, summing class proportions before estimating
+the boundary. The remaining relative error is
+\[
+ \ll (Rk)^C L^{C'}(W^{-1/2}+S/U+1/S)
+ \ll (Rk)^C P_1^{-1/2+o(1)} .
+\]
+Here the first term uses \eqref{J} as in \eqref{raw} and the other
+two come from summing over primitive columns and their lines.
+For clarity, to keep the supports in Theorem~\ref{th:J} fixed,
+split the retained part dyadically at $M_{11}\asymp B/K$,
+$1\le K\ll R$, with a smooth partition. In the notation of
+Section~\ref{sec:sieve} the normalized variables
+\[
+ PMP/B,\qquad P^{-1}x/T,\qquad P^{-1}z/S
+\]
+then range over fixed compact sets, the first inside the positive
+cone and the other two away from zero. This follows from reduction,
+$\det M\asymp B^2$, $M[x]\asymp F$ and $M[z]\asymp A^2D_0/F$.
+One may enlarge the sets slightly for the outer cells. In these
+coordinates all derivatives of any fixed order of the original
+mesh weights cost fixed powers of $R$. Dividing the weights by
+such powers before applying Theorem~\ref{th:J} keeps its finitely
+many derivative bounds uniform. Restoring the factors, counting
+cells and summing over classes costs at most $(Rk)^C$. The linear
+changes to sum the primitive lines have determinant one and norms
+and inverse norms bounded by powers of $R$, giving the same loss
+in the two elementary summation errors. Taking $\sigma$ sufficiently
+small and then $b_0$ sufficiently small compared with $\sigma$
+ensures $k\le\sqrt B$ and proves the lemma.
+\end{proof}
+
+For odd squarefree $k$ we can impose $4\mid D$ by using $4k$ in
+the lemma and decreasing $b_0$. At each odd prime $\ell$ the resulting
+model takes $(a,d,e,f)$ uniformly on $ef=4a^2d+1$ over
+$\mathbb F_\ell$. It takes $c$ independently and uniformly when $c$
+varies over a long interval. In II the variables $a,c,d,e$ are
+independent and uniform. In particular, if $e$ is fixed and the other
+three scales are at least $P_1$, counting classes separately gives
+the analogue of the lemma with their product in place of $Q$.
+The laws at distinct primes are independent by the Chinese remainder
+theorem.
+
+\subsection{The local events and the integer sample}
+
+We shall need the calculation also when one variable is fixed.
+Write $u=c$ in I and $u=e$ in II. At an odd prime let
+$g_\ell=\Pr(n=0\bmod\ell)$ in the model with $u$ fixed. Directly,
+\[
+\begin{array}{c|cc}
+ &\ell\nmid u&\ell\mid u\\ \hline
+ {\rm I} &(\ell-1)^2/(\ell^3-\ell)&1/(\ell+1)\\
+ {\rm II}&(\ell-1)^2/\ell^3&2/\ell-1/\ell^2
+\end{array}
+\]
+If $\ell\nmid u$, among the other five parameters and $n$,
+each zero event has probability $\ell^{-1}+O(\ell^{-2})$ and
+each intersection of two distinct events has probability
+$O(\ell^{-2})$.
+
+Indeed, in I the surface has $\ell^3-\ell$ points. Each of $a,d,e,f$
+vanishes at $\ell(\ell-1)$ points. The same holds for $b=0$ by taking
+$a\ne0$, $e=a/c$ and $d$ arbitrary. Among the first four only
+$a=d=0$ and $e=f=0$ can occur in pairs, each in $\ell-1$ ways.
+With $b=0$ only $d$ or $f$ can vanish, in at most $\ell-1$ ways each.
+For $n=0$ choose $a,d$ nonzero, then $f=4acd$ determines $e$.
+Only $e$ can vanish as well, since $bf=an+c$, and this requires
+$4a^2d=-1$. In II the four forms $a,c,d,b=ce-a$ are pairwise
+nonproportional. For $f=0$ choose $a,c$ nonzero and solve for $d$,
+with at most $\ell-1$ choices if $b=0$ too. For $n=0$ choose $a,b$
+nonzero and solve for $c,d$ using $4abd=e$. Then $f\ne0$ by
+$n=ef-4a^2d$, and $c=0$ leaves $\ell-1$ choices.
+
+When $\ell\mid u$ we have $b=-a$ and $n=-f$ in I or $n=-4a^2d$
+in II. Every remaining single zero event still has probability
+$O(1/\ell)$. Averaging over uniform $u$ now gives the single and
+pair estimates above for all seven coordinates, including $u$.
+
+Here and below truncate the prime divisors at
+\[
+ z_0=X^{1/J^{1/4}},\qquad
+ \sum_{\ell\le z_0}\ell^{-1}=J-\tfrac14\log J+O(1)
+\]
+by Mertens' theorem. Every positive parameter is $X^{O(1)}$,
+so at most $O(J^{1/4})$ distinct larger primes are lost. Omitting
+any fixed set of primes also changes the normalized vector by $o(1)$.
+
+For clarity we give the moment argument used throughout. Let $I_\ell$
+be the vector of zero indicators at one prime and let
+$Y_\ell=v\cdot(I_\ell-\mathbb E I_\ell)$ for fixed real $v$.
+In the independent model for all seven coordinates the total mean
+vector before centering is $J\mathbf 1+O(\log J)$ and the total
+covariance is $J\,\mathrm{Id}+O(\log J)$. Each fixed absolute moment
+of $Y_\ell$ of positive integral order is $O_v(1/\ell)$ with the
+constant also depending on the order. In the expansion of a moment
+of order $s$ a prime occurring once contributes zero. Terms with
+some multiplicity at least three have fewer than $s/2$ distinct
+primes and are $o(J^{s/2})$ in total. Pairings give the Gaussian
+moments after division by $J^{s/2}$, as repeated primes between
+pairs cost a convergent sum of $\ell^{-2}$.
+
+We will also use this argument when only a bound $C_v J$ for the
+sum of the variances is known. The normalized moment of order $2h$
+then has upper limit at most $(2h-1)!!\,C_v^h$, uniformly if the
+bounds are uniform. Whenever all fixed centered moments transfer
+with vanishing errors on the mass scale in use, so do the characteristic
+functions. Indeed, Taylor expansion through degree $2h-1$ has
+remainder bounded by the absolute $2h$-th power divided by $(2h)!$.
+For measures of bounded total mass the resulting limiting error is
+$O(C_v^h/(2^h h!))$. One can retain a phase of modulus one depending
+on the fixed parameters outside the expansion, using the moment
+bound without the phase for the remainder.
+
+Work first on a compact interior polytope away from the exceptional
+planes of Section~\ref{sec:local}. In particular the compact piece in I
+has a positive minimum of $\alpha+\delta/2-\tau_0$. Choose $\eta$
+strictly below that minimum and the other positive margins, so
+$A\sqrt{D_0}/F\ge X^\eta$ for all sufficiently large $X$.
+Keep the gcd and oddness tests at
+primes up to a fixed $Y\ge2$, and if desired impose any further fixed
+local tests. In dyadic boxes the free interval for $u$ has length
+at least a fixed power of $X$. A term of any fixed moment uses a
+modulus at most a fixed multiple of $z_0^s=X^{o(1)}$. In I count $c$
+in classes with error $O(1)$ per class and use
+Lemma~\ref{lem:markpower} on the labels, with partial summation for
+the length $X/(2aD)$. In II count $e$ in the same way, with length
+$X/(2f)$, and sum over $a,c,d$. The size condition has power slack.
+For a cut in $\theta$ with $t=e$, one can first use the reflected
+coordinate $2\alpha+\delta-\theta$ and move faces by $O(1/L)$.
+The boxes meeting a face cost $O(XL^2)$ in unweighted mass and
+can be discarded for bounded tests. Thus on the retained boxes even
+after summing $X^{o(1)}$ terms the error per box is $o(X)$, uniformly.
+There are $O(L^3)$ boxes. The zeroth moment is the density calculation
+of Section~\ref{sec:local} with the retained tests. The preceding
+moment argument multiplies that density by $\exp(-|v|^2/2)$ for
+the characteristic function.
+
+The finite tests contain the fully restricted sample. Their excess
+mass divided by $XL^3$ tends to zero as $Y\to\infty$ after $X\to\infty$,
+by the convergent local products in \eqref{eq:local}. This bounds
+the error for bounded tests even with additional fixed restrictions.
+Section~\ref{sec:edge} permits exhaustion by interior polytopes.
+In particular, for any fixed polytope $\mathcal H$ in the real
+domain and $v\in\mathbb R^7$, the genuine odd integer rows satisfy
+\[
+ \lim_{X\to\infty}\frac1{XL^3}
+ \sum_{\text{rows in }\mathcal H}\exp(\mathrm i v\cdot(Z,Z_n))
+ =\frac{\mathcal C(4;1,0)}8\operatorname{vol}(\mathcal H)
+    \exp(-|v|^2/2).
+\]
+Here the factor $1/8$ is $1/(2m)$ for the dyadic interval and
+the chosen orientation. This gives part 1 of Theorem~\ref{th:marks}
+on that interval.
+
+The independent coordinates yield a correlated limit for the actual
+denominators. With $H=(\omega(x),\omega(y),\omega(z))$ the odd integer
+sample satisfies
+\[
+ (H-Jm_j)/\sqrt J\ \Longrightarrow\ \mathcal N(0,\Sigma_j),
+ \qquad
+ \begin{array}{c|c|c}
+ j&m_j&\Sigma_j\\ \hline
+ {\rm I}&(4,3,3)&\begin{pmatrix}4&2&2\\2&3&2\\2&2&3\end{pmatrix}\\[4pt]
+ {\rm II}&(3,4,4)&\begin{pmatrix}3&2&2\\2&4&3\\2&3&4\end{pmatrix}
+ \end{array}
+\]
+Indeed for distinct positions $v,w$ in $(a,b,c,d,e,f,n)$
+the expected number of common
+prime factors up to $z_0$ is bounded on the retained pieces by the
+pair estimate and the same congruence calculation. Markov's inequality,
+the large-prime truncation and exhaustion of the domain give
+$\omega((v,w))=o_{\Pr}(\sqrt J)$. Thus in each product in the inverse
+triples of Section~\ref{sec:labels} we can add the individual counts
+at this scale. The diagonal entries count factors and the other
+entries count shared positions. Since exchanging $y,z$ preserves the
+limit and ties are negligible, this last conclusion also holds with
+both orders counted.
+
+\subsection{Transfer to primes on the seven regions}\label{sec:marklines}
+
+Take $q=1$ in Section~\ref{sec:seven}. Fix one line and a compact
+interior polytope $\mathcal H$ on which the exponent $s$ of that
+line exceeds $1/2$ by a positive margin. We specify the cut before
+constructing the two probability models. The affine maps from real
+position to the three label exponents are, in order,
+\[
+\begin{array}{c|cccc}
+ {\rm I}&(\alpha,\delta,\theta)&(\alpha,\gamma,\theta)&
+             (\gamma,\delta,\theta)&(\alpha,\gamma,\lambda)\\
+ {\rm II}&(\alpha,\delta,\lambda)&(\alpha,\gamma,\delta)&
+             (\alpha,\gamma,\lambda)&
+\end{array}
+\]
+where $\gamma,\lambda$ in I and $\lambda$ in II are evaluated by
+the limiting formulas of Section~\ref{sec:labels}. Each map has
+absolute determinant one. Test the three measured exponents of the
+fixed labels against the image of $\mathcal H$, using $4d$ in I and
+$d$ in II. In (iii) the root is a separate discrete label.
+Retain the arithmetic tests in Section~\ref{sec:seven}.
+
+In these coordinates the whole progression interval has the required
+scales. In (i)--(iii) use $4acd=n+f\asymp X$ and $ef=4a^2d+1$.
+In (iv) use $b=ce-a\asymp ce$, $4d=(ne+1)/(ab)$ and
+$f=(an+c)/b$. In (v) and (vi) use $4a^2d=o(X)$ and respectively
+$4acde=n+4a^2d+e$ and $ef=n+4a^2d$. In (vii) use $b\asymp ce$
+and $4abd=n+e$. These estimates follow successively from the fixed
+coordinates and the interior margins. In particular $ce/a$ grows
+by a fixed power, with exponent $1-\theta$ in I and $1-2\alpha-\delta$
+in II. Thus all six parameters are positive, and real position
+differs from the inverse image of the measured label exponents by
+$O_{\mathcal H}(1/L)$ uniformly in the interval.
+
+Use this same label cut for all samples below. Only on genuine rows
+do we transfer the cut to real position. The discrepancy there is
+contained in $O_{\mathcal H}(1/L)$ strips at finitely many planes.
+Their normalized mass tends to zero by Section~\ref{sec:edge},
+also for the integer weight below with $Y$ fixed. No boundary estimate
+on extra rows in the integer progressions is required.
+
+For a label $i$ write
+\[
+ n=n_0+Mr,\qquad 0\le n_0<M,\qquad (n_0,M)=1,\qquad
+ M\asymp X^{1-s},
+\]
+with $s$ evaluated at the inverse label position. Thus
+$M\le X^{1/2-\epsilon}$ for large $X$ and some fixed $\epsilon>0$.
+Each $\ell\mid G$ excludes one class of $r$. The six parameters are
+integral polynomials in $r$ of degree at most two. In (iii) the
+step of $a$ is $f$, so division by $f$ in $e=(4a^2d+1)/f$
+preserves integrality of the coefficients. In (iv) use $f=4acd-n$.
+All coefficients and values in use are $O(X^C)$.
+
+Fix $Y\ge2$, set $P_Y=\prod_{\ell\le Y}\ell$ and put
+\[
+ w_Y(m')=\prod_{\substack{\ell\mid m'\\\ell\le Y}}(1-1/\ell)^{-1},
+ \qquad I_X=\int_{X/2}^X\frac{dt}{\log t}.
+\]
+We compare two independent residue models, each taking $r$ uniformly
+among allowed classes at each prime $\ell\le z_0$. Both enforce
+the exclusions at $\ell\mid G$. Model A removes the class $n=0$
+at every $\ell\nmid M$, model B only at such primes up to $Y$.
+Their masses per label are respectively
+\begin{equation}\label{marks:models}
+ A_i=\frac{I_X}{M}\frac{w(M)}{w(G)},\qquad
+ B_i=\frac{X}{2LM}\frac{w_Y(M)}{w(G)}\le A_i.
+\end{equation}
+Model A will represent primes. For B take all integers in the
+progressions passing the extra gcd test, with weight
+\begin{equation}\label{marks:rough}
+ \frac{w(P_Y)}{L}\,\mathbf1_{(n,P_Y)=1}.
+\end{equation}
+The factors $1/w(G)$ in \eqref{marks:models} include the gcd
+exclusions even at primes above $z_0$. The weighted progressions
+may contain extra integer rows.
+
+\begin{lemma}\label{lem:marktransfer}
+For each fixed $v\in\mathbb R^6$, the sums of $\exp(i v\cdot Z)$
+on the prime and weighted integer samples differ from their respective
+model sums by $o(XL^2)$. In the models use the indicators up to $z_0$
+in place of the prime factor counts. The comparison allows any
+additional factor of modulus at most one depending only on the label.
+\end{lemma}
+
+\begin{proof}
+Center $Y_\ell$ separately for each label and each model, as in the
+moment argument above. A polynomial identically zero modulo $\ell$
+contributes nothing after centering. All other polynomials have at
+most two roots. Thus $Y_\ell$ is a sum of at most twelve point
+indicators with bounded coefficients and a constant $O_v(1/\ell)$.
+In particular the total variance is $O_v(J)$ uniformly. We leave
+the phase from the sum of the conditional means in the label factor.
+
+Write $m_0(M)$ for the label multiplicity before imposing the extra
+gcd condition. For every fixed $a_0\ge0$ we have
+\begin{equation}\label{marks:mult}
+ \sum_M m_0(M)^2\tau(M)^{a_0}/M\ll_{a_0} L^{C(a_0)} .
+\end{equation}
+This is \eqref{multbase}, with the exponent rounded up.
+
+Expand a centered moment of fixed order $s$. Group by the squarefree
+product $d_1\le z_0^s$ of primes at which a point indicator actually
+occurs. At each repeated prime the points must agree. For fixed
+$d_1$ there are $O_s(12^s)$ choices of points, with total absolute
+coefficient $\ll_{v,s}(1+J)^s$, since primes occurring only in
+constant terms cost $O_v(1/\ell)$ per occurrence. Use
+inclusion-exclusion over $h\mid G$, and in B split also into the
+finitely many admissible classes at primes up to $Y$. Each compatible
+choice gives one class of $r$ modulo $l=[d_1,h]$, enlarged in B by
+taking the lcm with the product of the primes up to $Y$.
+
+For primes this is a class modulo $k=Ml$. A nonunit class contributes
+zero on both sides, since all prime factors of $k$ are below $X/2$.
+Otherwise the main term is $I_X/\varphi(k)$. Relative to
+$I_X/\varphi(M)$ each $\ell\mid l$ costs $1/\ell$ if $\ell\mid M$
+and $1/(\ell-1)$ otherwise. For integers take $X/(2Ml)$ times
+the constant in \eqref{marks:rough}. Recombining the gcd test gives
+exactly \eqref{marks:models} and the stated probabilities, even when
+$h$ and $d_1$ overlap.
+
+We detail the error summation since $z_0^s$ can exceed any logarithmic
+power. For $h>L^B$ use $Ml\ll_Y M^2z_0^s<X$ and bound each actual
+count and each main term by $O_Y(XL/(Ml))$. Since
+\[
+ \sum_{d_1\le z_0^s}\frac1{[d_1,h]}
+ \ll \frac{\tau(h)L}{h}
+\]
+by grouping according to $(d_1,h)$, the cost is at most
+\[
+ \ll_{v,s,Y} XL^{O_s(1)-B}
+             \sum_M m_0(M)\tau(M)^2/M .
+\]
+Take $B$ sufficiently large using \eqref{marks:mult}. For the
+remaining $k\le X^{1/2-\epsilon/2}$ the total absolute multiplicity
+at $k$ is bounded by
+\[
+ D(k)=C_{v,s,Y}L^{O_s(1)}\tau(k)^2\sum_{M\mid k}m_0(M).
+\]
+Indeed $h,d_1\mid k$, so their ordered pair has at most
+$\tau(k)^2$ choices. Squaring and applying \eqref{convbound}
+with $a_0=4$ uses exactly the fifth divisor weight in
+\eqref{marks:mult} and gives
+$\sum D(k)^2/k\ll L^{O_{s,Y}(1)}$ in this range.
+Thus $\sum D(k)\Delta(k)=o(XL^2)$ by Bombieri--Vinogradov
+\cite[(A.14)]{ET} as in Section~\ref{sec:seven}. For integer rounding
+use $\sum D(k)\le(\sum D(k)^2/k)^{1/2}(\sum k)^{1/2}=o(XL^2)$.
+
+This includes order zero. The model masses total $O(XL^2)$ by
+Lemma~\ref{cal}, since $W_0=w(M)/(Mw(G))$ here. The uniform even
+moment bound and Taylor argument now apply, and restoring primes
+above $z_0$ on the actual samples costs $o(XL^2)$.
+\end{proof}
+
+We next compare the two conditional laws. The six polynomials are
+all nonzero at the rational point $r_*=-n_0/M$. In the order of
+Section~\ref{sec:seven}, their varying coordinates at $n=0$ are
+\[
+\begin{array}{c|l}
+ {\rm (i)}&c=f/(4ad),\quad b=1/(4ad)\\
+ {\rm (ii)}&d=f/(4ac),\quad b=c/f,\quad e=(a+b)/c\\
+ {\rm (iii)}&a=f/(4cd),\quad b=c/f,\quad e=(a+b)/c\\
+ {\rm (iv)}&d=1/(4ab),\quad f=c/b\\
+ {\rm (v)}&c=(4a^2d+e)/(4ade),\quad b=e/(4ad),\quad f=4a^2d/e\\
+ {\rm (vi)}&e=4a^2d/f,\quad b=a/f\\
+ {\rm (vii)}&d=e/(4ab),\quad f=a/b .
+\end{array}
+\]
+Let $D'$ be the product of the six integers $M^2 g(r_*)$, with $g$
+running through the polynomials. Then $0<|D'|\le X^{O(1)}$.
+For $Y<\ell\le z_0$, $\ell\nmid M$, resample the B choice uniformly
+among the other classes if $n=0$. This produces A. If $\ell\nmid D'$
+all six indicators were zero at the removed class. The expected
+number of primes at which an indicator changes is at most
+\begin{equation}\label{marks:couple}
+ \sum_{\ell\mid D'}\frac1\ell+
+ \sum_{\ell>2}\frac{12}{\ell(\ell-1)}
+ \ll 1+\log J=o(\sqrt J).
+\end{equation}
+For the first sum split at $L$ and use Mertens' theorem below the cut
+and the size of $D'$ above it. Consequently the two conditional
+characteristic functions differ by $o(1)$ uniformly in the label.
+
+Finally write $V=\operatorname{vol}(\mathcal H)$ and normalize
+all masses by $XL^2$. The prime mass tends to $K=VK_4/2$ by
+Section~\ref{sec:seven}. The genuine odd integer rows with
+\eqref{marks:rough} form a subsample of the weighted progressions,
+each occurring once by the reconstruction there. Their mass tends to
+\[
+ K_Y=\frac V8\,\frac34
+ \prod_{2<\ell\le Y}(1-\ell^{-3})
+ \prod_{\ell>Y}(1-1/\ell)^2(1+2/\ell)
+ \ \longrightarrow\ K .
+\]
+Indeed the restriction to units with its compensating weight gives
+the unit factor in \eqref{eq:local} at odd $\ell\le Y$, and at 2
+it gives $3/4$. The factor $V/8$ includes orientation and the dyadic
+interval. The integer result with fixed local tests gives limiting
+characteristic integral $K_Y\exp(-|v|^2/2)$ on these rows.
+
+Write $S_X,W_X,T_X$ for the normalized characteristic integrals on
+prime rows, weighted integer progressions and genuine weighted integer
+rows, respectively, and $A_X,B_X$ for those of the two models.
+Keep $Y$ fixed. Lemma~\ref{lem:marktransfer} gives
+$S_X-A_X=o(1)$ and $W_X-B_X=o(1)$ at each frequency, including zero.
+The two mass losses are nonnegative and satisfy
+\[
+ \big(A_X(0)-B_X(0)\big)+\big(W_X(0)-T_X(0)\big)
+       = K-K_Y+o_Y(1).
+\]
+Indeed $B_i\le A_i$ for every label, genuine weighted rows form a
+subsample with exactly the same cut, and the middle terms cancel
+up to the error at zero. At frequency $v$ use \eqref{marks:couple}
+on the common mass $B_X(0)=O(1)$. The remaining terms are bounded
+in modulus by these two losses. Hence
+\[
+ \limsup_{X\to\infty}
+ \left|S_X(v)-K_Y\exp(-|v|^2/2)\right|\le K-K_Y .
+\]
+Only now let $Y\to\infty$. This argument requires no uniformity in
+$Y$ of the prime distribution or the integer limit.
+
+The open regions of the different lines of one type with $s>1/2$
+are disjoint. In I any two of
+$\gamma,\delta-\theta,\alpha-\theta,\theta-2\alpha$ sum to at most
+one, using $\theta-2\alpha\le\delta$ for the first and last.
+In II the three nonnegative exponents sum to $1-\alpha$.
+Exhaust their union by fixed interior polytopes, using
+Section~\ref{sec:edge} at all bounding planes. This gives the marked
+integrals on every fixed subpolytope of the union. For both this
+sample and the integer sample of part 1, approximate a Fourier phase
+in real position uniformly by constants on a finite polyhedral
+partition of a bounded set containing the positions. The total masses
+are bounded and the partition faces have vanishing mass. The resulting
+joint characteristic function after normalization factors into
+the Fourier transform of uniform volume and the Gaussian characteristic
+function. The continuity theorem proves the claimed joint convergence.
+
+\subsection{A nonnegative sieve for the characteristic functions}
+\label{sec:marksieve}
+
+For the global upper bound we need a positive majorant that preserves
+the distribution of the small-prime indicators after conditioning.
+We give the construction for the two applications together. At each
+odd prime let a hit mean $n=0\bmod\ell$ and let $g_\ell$ be its
+probability in the independent model before sieving. We have
+$g_\ell\le 2/\ell$ and $1-g_\ell\gg1$ in both applications.
+Take $R=X^\kappa$ for fixed $0<\kappa<1$ and group the odd primes
+up to $R$ in intervals
+\[
+ R^{2^{-j-1}}<\ell\le R^{2^{-j}},\qquad j=0,1,\ldots .
+\]
+Let $N_j$ count hits in the group and put
+\[
+ k_j=2(j+1),\qquad U_j=\sum_{i=0}^{k_j}(-1)^i\binom{N_j}{i},
+ \qquad U=\prod_j U_j,\qquad H_0=\mathbb E U .
+\]
+If $N_j=0$ then $U_j=1$, and otherwise $U_j=\binom{N_j-1}{k_j}$.
+In particular $U\ge0$ and $U=1$ for primes $n>R$. Expansion gives
+$\sum_{d_0\mid n}\lambda_{d_0}$ with squarefree $d_0\le R^8$ and
+$|\lambda_{d_0}|\le1$, since $\sum_{j\ge0} k_j2^{-j}=8$.
+
+Each group has $\sum g_\ell\le C$ by Mertens' theorem, so its
+no-hit probability $p_j$ is bounded below by a positive constant.
+By independence
+\[
+ 0\le\mathbb E U_j-p_j\le\mathbb E\binom{N_j}{k_j}
+ \le C^{k_j}/k_j!,\qquad
+ H_0\asymp\prod_{3\le\ell\le R}(1-g_\ell).
+\]
+All constants here are absolute. Compare the product law weighted
+by $U/H_0$ with the reference law obtained by independently excluding
+each hit. Only primes up to $z_0$ are used in the moments. Fix the
+states at any $s$ or fewer such odd primes. Each affected group has
+\[
+ j\ge\frac{\log J}{4\log 2}-O_\kappa(1).
+\]
+Conditionally on these states the error in replacing $U_j$ by the
+no-hit indicator in expectation is bounded by
+\[
+ \sum_{i=0}^s \binom{s}{i}\frac{C^{k_j-i}}{(k_j-i)!}.
+\]
+Indeed the number of hits is at most $s$ plus the hit count on the
+remaining primes. The bound is $o_{\kappa,s,A}(J^{-A})$ for every
+fixed $A$. The denominator $\mathbb E U_j$ may likewise be replaced
+by $p_j$. Multiplying over at most $s$ groups shows that the error
+in the probability of the prescribed states is at most their original
+unweighted probability times $o_{\kappa,s,A}(J^{-A})$, even for
+states impossible under the reference law.
+
+Center $Y_\ell$ using the reference law. In both applications below,
+for each fixed $i\ge1$ the original expectation of $|Y_\ell|^i$ is
+$O_{v,i}(1/\ell)$. Thus in the $s$-th moment the total error of this
+replacement before normalization is at most
+$o_{\kappa,s,A}(J^{-A})(1+J)^s$. This bound follows by taking absolute
+values after grouping repeated primes and using one factor
+$O_{v,s}(1/\ell)$ for each distinct prime. It suffices even when
+the reference means depend on the label.
+
+\subsection{Two bounds on interior polytopes}
+
+Give each prime row mass $1/(XL^2)$ and write $\rho_X$ for this
+measure, recording real position and $Z$. Define
+\begin{align*}
+ t_{\rm I}&=\gamma,\qquad t_{\rm II}=\lambda,\qquad
+ h_{\rm II}=\min(\alpha,\gamma,\delta),\\
+ \tau_0&=\min(\theta,2\alpha+\delta-\theta),\\
+ h_{\rm I}&=\min\big(\alpha,\delta,\tau_0,|\tau_0-\alpha|,
+                  |\tau_0-\delta|,\alpha+\delta/2-\tau_0\big).
+\end{align*}
+Fix a compact interior polytope $\mathcal H$ avoiding the exceptional
+planes. Suppose either $t_j\ge r$ throughout $\mathcal H$ or
+$h_j\ge r$ throughout $\mathcal H$, for some $r>0$. For every
+continuous $g$ with $0\le g\le1$ we claim
+\begin{equation}\label{marks:localbound}
+ \limsup_X\int_{\mathcal H}g(Z)\,d\rho_X
+ \ll r^{-1}\operatorname{vol}(\mathcal H)\,\Gamma_6(g).
+\end{equation}
+Here $\Gamma_k(g)=\int g\,d\Gamma_k$ and the constant is absolute.
+We prove the two alternatives separately. In both we use the following
+simple observation about finite positive measures. If the comparison
+measures are tight with bounded masses and their Fourier transforms
+differ pointwise from those of the majorants by $o(1)$, the two
+sequences have the same limits along any subsequence on which the
+comparison measures converge. This follows by the continuity theorem
+after normalization, or by the zero frequency if the limiting mass
+vanishes. Hence upper bounds for bounded continuous nonnegative
+tests on the comparison measures pass to the majorants.
+
+\paragraph{Varying one parameter.}
+Suppose $t_j\ge r$. Use (i) or (vi), dropping all gcd restrictions,
+with $u=c$ or $e$ free. Then $M=4ad$ or $4acd-1$ and the progression
+is still a unit class by \eqref{I} or the identity $n=ef-4a^2d$.
+The length in steps is $X/(2M)$ with $X/M\ge X^\beta$,
+$\beta=r/2$, for large $X$. The size inequalities hold throughout.
+Apply Section~\ref{sec:marksieve} with $\kappa=\beta/40$ and uniform
+$u$ modulo each odd prime. Here $g_\ell=1/\ell$ off $M$ and zero
+on $M$, whence
+\[
+ \frac1{\beta L}\ll H_0\ll \frac{w(M)}{\beta L}.
+\]
+The reference model removes the roots of $n$. Its centered variables
+satisfy the required moment bound under either law by the polynomial
+root argument in Lemma~\ref{lem:marktransfer}. A polynomial that
+vanishes identically modulo $\ell$ again cancels on centering.
+
+On the actual interval expand $U$ and a fixed centered moment of
+order $s$. For each $d_0$ and prescribed residues at the at most $s$
+other primes, the intersection is one progression or empty, including
+overlaps. Even enumerating all residues costs at most
+$R^8z_0^{O(s)}=X^{\beta/5+o(1)}=o_\beta(H_0X/M)$ in rounding.
+The main term is the interval length times $H_0$ times the moment
+under the $U/H_0$ law. To specify the passage back to Fourier tests,
+let $\nu$ be the reference law with hits excluded, and $\nu_0$ the
+original product law. For $U$ use the summands centered under $\nu$.
+By Section~\ref{sec:marksieve} each fixed normalized moment transfers
+to $\nu$ on the scale $H_0X/M$. In the unweighted sum instead center
+under $\nu_0$ and use $d_0=1$, with error $o_\beta(X/M)$ for each
+fixed normalized moment. In each calculation leave the corresponding
+phase
+\[
+ \exp\left(\frac{\mathrm i}{\sqrt J}\,
+ v\cdot\left(\sum_{3\le\ell\le z_0}\mathbb E_{\nu'} I_\ell
+                       -J\mathbf1\right)\right),
+ \qquad \nu'\in\{\nu,\nu_0\},
+\]
+outside Taylor expansion. The even moment bound is uniform in the
+label for each centered sum. Taking the upper limit in $X$ before
+increasing the Taylor degree transfers the two characteristic
+functions separately. In the models, couple the uncentered marks
+as in \eqref{marks:couple} for (i) and (vi), now with no gcd tests
+and resampling at every odd $\ell\nmid M$ up to $z_0$. The rational
+values there remain nonzero without the gcd tests. This comparison
+costs $o(1)$ uniformly, and the omission of 2 and the large primes
+costs $o(1)$ on the respective mass scales by the zeroth moment.
+We obtain uniformly on each interval
+\begin{equation}\label{marks:long}
+ \sum_u U(n)\exp(i v\cdot Z)
+ =H_0\sum_u\exp(i v\cdot Z)+o_{\beta,v}(H_0X/M).
+\end{equation}
+
+To sum \eqref{marks:long}, we justify the use of $w(M)$ on the
+integer sample without gcd restrictions. On $\mathcal H$ we have
+\begin{equation}\label{marks:weight}
+ \limsup_X\frac1{XL^3}\sum_{\rm rows}w(M)g(Z)
+ \ll\operatorname{vol}(\mathcal H)\,\Gamma_6(g).
+\end{equation}
+For $w_Y(M)$ this follows from the finite local version of the
+integer argument before imposing gcd tests. Its local mean factors
+are $1+O(\ell^{-2})$, since $\Pr(\ell\mid M)\ll1/\ell$.
+Here are details of the tail. In I bound the difference by expanding
+$w(4)w(a)w(d)$ over squarefree divisors $i\mid a,j'\mid d$, keeping
+terms with $\max(i,j')>Y$. On a dyadic box $a\asymp A,d\asymp D_1$,
+sum over all $f\mid 4a^2d+1$ and give each choice at most $O(X/M)$
+values of $c$. As in \eqref{mom}, the terms with
+$i,j'\le(AD_1)^{1/4}$ cost at most
+\[
+ \ll XL\sum_{\max(i,j')>Y}
+       \frac{\log(2ij')}{ij'\varphi(i)\varphi(j')}.
+\]
+Indeed after substitution the divisor bound used there has coefficient
+$4i^2j'$ and box area $AD_1/(ij')$. Larger divisors cost
+$X(AD_1)^{-1/8+o(1)}$ by $1/\varphi(i)\ll i^{-1/2}$ and elementary
+divisor bounds, since $AD_1$ exceeds a fixed power of $X$ on the
+piece. There are $O(L^2)$ boxes. In II expand $w(4acd-1)$ and count
+along the longest side of each triple of dyadic intervals. Each
+divisor gives at most one class. The tail in the mean is bounded by
+$\sum_{i>Y}1/(i\varphi(i))$ plus the rounding
+$O(L^C)$ divided by the longest length, since
+$\sum_{i\le X^{O(1)}}1/\varphi(i)\ll L^C$. Each such box has
+$O(X)$ unweighted scale and there are $O(L^3)$ boxes.
+Both normalized tails vanish as $Y\to\infty$ after $X\to\infty$,
+which proves \eqref{marks:weight}.
+
+Taking $g=1$ also gives $\sum_{\rm labels}Xw(M)/M\ll XL^3$,
+since each interval has $\asymp X/M$ terms. Thus \eqref{marks:long}
+compares the majorant with the integer rows of weight $H_0$ after
+division by $XL^2$. By \eqref{marks:weight} the latter measures
+satisfy \eqref{marks:localbound} and are tight by continuous cutoffs
+outside large balls. This proves the first alternative.
+
+\paragraph{Fixing one parameter.}
+Suppose $h_j\ge r$. Split into dyadic boxes in $a,D,t$ in I, with
+the two assignments of $f$ separated, or in $a,c,d$ in II.
+Take the remaining parameter $u$ in dyadic intervals of scale $V_0$.
+Only boundedly many such intervals are needed per box, since
+$4acd\asymp X$ in I and $4acde\asymp X$ in II. For a box meeting
+the piece we can now take the full product of the intervals.
+The interior margins imply $ce/a\gg X^\xi$, $V_0\ge X^\xi$ for
+some fixed $\xi>0$, and all values remain positive and polynomially
+bounded. Set $\eta=r/4$. With $P_1=X^\eta$ the hypotheses of
+Lemma~\ref{lem:markpower} hold in I by the definition of $h_{\rm I}$,
+including $\alpha+\delta/2-\tau_0\ge r$ before dyadic rounding,
+and in II all three label scales exceed $P_1$. In this paragraph
+$Q=AD_0$ in I and the product of the three scales in II.
+Then $QV_0\asymp X$, and for each fixed $u$ the number $N(u)$ of
+unrestricted integer rows in this box is $\asymp Q$.
+
+Use the sieve of Section~\ref{sec:marksieve} with
+$R=P_1^{b_0/40}$. The local calculation with $u$ fixed gives
+$g_\ell\ge1/\ell-O(\ell^{-2})$ in both types, so
+$H_0\ll1/(\eta L)$ uniformly. For $\ell\nmid u$ the vector of the
+five remaining indicators after excluding $n=0$ has mean
+$\ell^{-1}\mathbf1+O(\ell^{-2})$ and covariance
+$\ell^{-1}\mathrm{Id}+O(\ell^{-2})$, by the single and pair estimates.
+For $\ell\mid u$ both are $O(1/\ell)$ entrywise, and
+$\sum_{\ell\mid u}1/\ell\ll1+\log J$ as in \eqref{marks:couple}.
+Thus the reference model has the five-dimensional Gaussian limit
+uniformly in $u$. The required original absolute moments of each
+centered summand are $O_{v,s}(1/\ell)$ by the same single-event bounds.
+
+For a fixed moment of order $s$ the combined modulus is at most
+$R^8z_0^s\le P_1^{b_0}$, using each prime only once. By
+Lemma~\ref{lem:markpower} or elementary counting in II the total
+error is
+\[
+ O_{\eta,s,v}\big(QP_1^{-b_0}R^8 X^{o(1)}\big)=o_\eta(Q/L).
+\]
+The main terms are exactly those of the product law weighted by $U$,
+times the unrestricted mass, up to the same error. With $Z'$ denoting
+the other five coordinates, the moment comparison and Taylor argument
+give, uniformly for fixed $v\in\mathbb R^5$,
+\[
+ \sum_{\text{rows at }u} U(n)\exp(i v\cdot Z')
+ = N(u)H_0\exp(-|v|^2/2)+o_{\eta,v}(Q/(\eta L)).
+\]
+The error has been kept on an absolute mass scale, so no lower
+bound for $H_0$ is needed.
+
+Multiply by the phase for $Z_u$ and sum over $u$. On the scale
+$QV_0/(\eta L)$ the comparison measure is bounded by an absolute
+constant times the uniform empirical law of $Z_u$ on this interval
+times $\Gamma_5$. The former converges to $\Gamma_1$ uniformly
+for $V_0\ge X^\xi$ in our range, by the same moment argument with
+rounding $X^{o(1)}/V_0$. By the continuity observation the prime
+rows in this box contribute at most
+\[
+ \frac{QV_0}{\eta L}
+       \big(C\Gamma_6(g)+o_{\eta,\xi,g}(1)\big)
+\]
+to the unnormalized integral. This holds uniformly over the boxes,
+since the argument applies along any sequence of them. Enlarging
+to a full box only added nonnegative terms. For each assignment
+there are at most $C\operatorname{vol}(\mathcal H)L^3+O_{\mathcal H}(L^2)$
+boxes, by the logarithmic grid of mesh $(\log 2)/L$ and the
+determinant-one reflection for $t=e$. This proves the second
+alternative of \eqref{marks:localbound}.
+
+\subsection{Integration and the limiting measures}
+
+Set $H_j=\max(t_j,h_j)$. For $0<r<1$,
+\[
+ \operatorname{vol}\{H_j\le r\}\ll r^2 .
+\]
+In II this follows by intersecting the strip $\lambda\le r$ with
+one of the three coordinate strips. In I intersect
+$1-\alpha-\delta\le r$ with a strip from the minimum defining
+$h_{\rm I}$. On either linear branch of $\tau_0$ the second normal
+is never parallel to $(1,1,0)$. Indeed the forms without $\theta$
+are just $\alpha,\delta$, and all others have coefficient $\pm1$
+on $\theta$. Thus the volume bound follows in both cases.
+
+Fix $N$ and split $H_j>2^{-N}$ into the bands
+$2^{-i-1}<H_j\le2^{-i}$, $0\le i<N$, subdividing at the finitely
+many changes of linear branch. Trim the faces by a fixed positive
+width. On each retained piece take $r=2^{-i-1}$ in
+\eqref{marks:localbound}. Both the sieve exponent and the power
+range in the congruence estimate are now fixed. In particular, in
+the fixed-$u$ calculation each fixed moment order $s$ satisfies
+\[
+ R^8z_0^s=X^{\eta b_0/5+s/J^{1/4}}\le X^{\eta b_0}
+\]
+for sufficiently large $X$ depending on the piece and $s$.
+Take the upper limit in $X$ separately on these finitely many pieces,
+then restore the faces using Section~\ref{sec:edge}. The resulting
+upper bound for the integral over the retained bands is
+\[
+ \ll \Gamma_6(g)\sum_{i<N}2^i\operatorname{vol}\{H_j\le 2^{-i}\}
+ \ll \Gamma_6(g).
+\]
+The constant here is independent of $N$. Use $g\le1$ on the omitted
+part $H_j\le2^{-N}$, contained in $t_j\le2^{-N}$, and let $N$ tend
+to infinity by the boundary bound of Section~\ref{sec:edge}.
+No moment estimate with an exponent shrinking with $X$ is required.
+Consequently
+\[
+ c\,\Gamma_6(g)\le\liminf_X\int g(Z)\,d\rho_X
+ \le\limsup_X\int g(Z)\,d\rho_X\le C\,\Gamma_6(g).
+\]
+For the first inequality take a fixed polytope of positive volume
+in $t_j>1/2$ and apply part 2 with its mass $K_4\operatorname{vol}
+(\mathcal H)/2$. The test $g=1$ bounds the total masses above and
+away from zero. Continuous cutoffs outside large balls prove tightness,
+and after normalization regularity of finite Borel measures extends
+both inequalities to all Borel sets of every weak limit. This gives
+\eqref{marks:sandwich}.
+
+We finish with the cumulative sample. Use the normalization
+$XL^\nu$ before passing to probability, with $\nu=3$ for integers and
+$\nu=2$ for primes. For a fixed integer $k\ge0$ put $T=2^{-k}X$,
+$J_T=\log\log T$ and denote real position and any one of the
+normalized marks at scale $T$ by $\mathbf x_T,Z_{v,T}$. On $T/2<n\le T$
+we have
+\[
+ \mathbf x_X=\frac{\log T}{L}\mathbf x_T,\qquad
+ Z_{v,X}=\sqrt{J_T/J}\,Z_{v,T}+\frac{J_T-J}{\sqrt J}.
+\]
+Here position uses the three measured coordinates, before computing
+dependent affine functions. Since the positions are bounded,
+$|\mathbf x_X-\mathbf x_T|=O_k(1/L)$. In part 2 the cut $s_j>1/2$ can therefore
+change only in $O_k(1/L)$ strips at the level planes of the finitely
+many affine functions giving $s_j$. The same applies to domain
+faces if they are included in the cut. For fixed $k$ these strips
+have mass $o(T(\log T)^2)$ by Section~\ref{sec:edge}, first using
+a fixed larger strip and then decreasing its width. On the common
+sample the affine changes of marks tend to the identity uniformly
+on compact sets. Tightness and bounded total masses thus allow the
+change for every bounded continuous test.
+
+For fixed $N$ the first $N$ intervals have relative scale factors
+\[
+ \frac{T(\log T)^\nu}{XL^\nu}\longrightarrow 2^{-k}
+ \qquad(0\le k<N).
+\]
+Sum the limiting integrals in parts 1 and 2 and the lower and upper
+inequalities in part 3 with these factors. The remaining range
+$n\le 2^{-N}X$ has normalized mass of upper limit $O(2^{-N})$ by
+Theorem~\ref{th:rat} and the prime order bounds. Let $N\to\infty$.
+The common factor $\sum_{k\ge0}2^{-k}=2$ cancels on normalization
+in parts 1 and 2. In part 3 the same factor multiplies both bounds
+before division by the total mass, so the tightness and regularity
+argument applies unchanged. This proves all cumulative assertions
+of Theorem~\ref{th:marks}.
+
+\appendix
+\section{Verification guide}\label{app:checks}
+
+\paragraph{Proof dependencies.}
+The order bound in Theorem~\ref{th:order} uses the coordinates and
+scaling of Proposition~\ref{prop:formal}, the short and long column
+estimates in Theorem~\ref{th:J}, the sieve in Section~\ref{sec:sieve}
+and Lemma~\ref{balanced}. The lower bound at numerator four is the
+one cited in Section~1. The argument for the decimal bound continues
+through the local calculation, Lemma~\ref{cal} and the two integrals.
+The level-one assumption is used only for the conditional asymptotic
+in Section~\ref{sec:seven}. The integer means in Theorem~\ref{th:rat}
+do not use that assumption or the decimal bound.
+
+For Theorem~\ref{th:marks}, the power saving in
+Lemma~\ref{lem:markpower} is used with a fixed separation exponent.
+The marked prime transfer in Lemma~\ref{lem:marktransfer} uses the
+range below level one half. The full prime sample has a two-sided
+comparison of subsequential limits. Uniqueness of that limit is
+not asserted.
+
+\paragraph{Finite calculations.}
+The accompanying repository includes Python programs using integer
+and rational arithmetic. Run \texttt{python -B -S -X utf8 verify.py}
+from its root. The programs compare direct counts and factor
+coordinates, test residue and phase identities, and check the seven
+progressions on finite ranges. The tests include repeated prime
+powers and nonunit cases. The file \texttt{checks/constant\_exact.py}
+reconstructs the two integrals by rational sections. The other
+evaluations in Section~\ref{sec:last} are supplied separately.
+For the last numerical comparison it suffices to check
+\[
+ \frac{9}{7}\frac{13383885091609}{3600000000000}
+       \frac{10000000}{12020567}
+ < \frac{39764839}{10000000} < \frac{3976484}{1000000}.
+\]
+These computations address the finite identities and the value of
+the explicit expression. The analytic bounds require the arguments
+in the body of the paper.
+
+\clearpage
+\section*{Contributions, AI use and verification}
+\paragraph{Project and responsibility.}
+Math Notes 1729 is the project name. The human maintainer chose the
+research problem, set priorities and requested checks of the proofs,
+sources and formal statements. The maintainer is responsible for release
+decisions and for recording corrections. A GitHub App handles uploads
+to the project repository.
+
+\paragraph{Development of the arguments.}
+Under the maintainer's direction, AI systems working in OpenAI Codex
+developed the main arguments and wrote and revised the manuscript.
+In Sections~1--2 they adapted the coordinates of Elsholtz and Tao to
+the counting conventions used here. In Sections~3--5 they developed
+the symmetric matrix estimate, the sieve argument and the short
+divisor window used for the prime bound. Their work in Sections~6--8
+included the local counting argument, the progression estimates and
+the evaluation of the two integrals. In Section~9 they developed the
+moment estimates and the transfer to the prime sample. They also
+searched for prior work and compared the cited results. The comparison
+with earlier bounds makes no claim of priority.
+
+\paragraph{Checks and limits.}
+AI systems wrote the Python programs for the finite checks and
+the Lean~4.36.0 proofs of selected statements. The file
+\texttt{SEMANTICS.md} identifies the steps proved in Lean. None of
+the four main theorems has a complete formal proof here.
+
+A separate AI session from the same model family read version~2.3.1-rc.1
+in full and checked the subsequent changes in version~2.3.1-rc.2.
+The two sessions could have missed the same error. The file
+\texttt{REVIEW.md} describes the scope of that check. The mathematical
+text is unchanged since version~2.3.1-rc.2. A full human check and peer
+review remain outstanding.
+
+\paragraph{Citation.}
+Cite this anonymous manuscript by title, followed by
+\emph{Working paper 2.3.1-rc.4} (16 December 2026).
+The \href{https://github.com/math-notes-1729/mean-counts}{project repository}
+provides BibTeX, RIS and CSL-JSON records.
+
+\paragraph{Corrections.}
+Please report a possible error or missing attribution through
+\href{https://github.com/math-notes-1729/mean-counts/issues}{GitHub Issues}
+for \texttt{math-notes-1729/mean-counts}. Give the version and the
+first disputed step or source. The project records corrections and
+withdrawals in \texttt{CHANGES.md}.
+
+\begin{thebibliography}{9}
+\bibitem{ELS} D. El-Baz, D. Loughran and E. Sofos,
+Multivariate normal distribution for integral points on varieties,
+\href{https://arxiv.org/abs/2001.10970v2}{arXiv:2001.10970v2}.
+\bibitem{ET} C. Elsholtz and T. Tao, Counting the number of solutions
+to the Erd\H{o}s--Straus equation on unit fractions,
+\href{https://doi.org/10.1017/S1446788712000468}{\emph{J. Aust. Math. Soc.}
+\textbf{94} (2013), 50--105}. References to numbered statements use
+\href{https://arxiv.org/abs/1107.1010v6}{arXiv:1107.1010v6}.
+\bibitem{Keil} E. Keil, Upper bounds for integer solutions to a system
+of two bilinear forms,
+\href{https://arxiv.org/abs/1412.3590v1}{arXiv:1412.3590v1}.
+\bibitem{KT} D. Koukoulopoulos and T. Tao, An upper bound on the mean
+value of the Erd\H{o}s--Hooley Delta function,
+\href{https://arxiv.org/abs/2306.08615v4}{arXiv:2306.08615v4}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, The large sieve,
+\href{https://doi.org/10.1112/S0025579300004708}{\emph{Mathematika} \textbf{20} (1973), 119--134}.
+\end{thebibliography}
+\end{document}
